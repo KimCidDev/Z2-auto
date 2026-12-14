@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Brand name: Z2 Auto (confirmed by Kim, 14 Dec 2026, pending final sign-off). Logo and palette are Femik proposals: see /brand. -->
+<title>Z2 Auto — Calgary garage (design preview)</title>
+<meta name="description" content="Design preview of the Z2 Auto website: a Calgary garage known by referral. Request a quote or a visit online.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Z2 Auto — Calgary garage (design preview)">
+<meta property="og:description" content="A design preview by Femik. Details shown are placeholders until confirmed.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0d11">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600&family=Saira+Condensed:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Shared SVG illustrations (original artwork, placeholders for real garage photography) -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g-lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".35" stop-color="#dff6ff"/>
+      <stop offset=".7" stop-color="#6fc6dc" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0a0d11" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eaf8ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#eaf8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a313b"/>
+      <stop offset=".45" stop-color="#151a21"/>
+      <stop offset="1" stop-color="#07090c"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9eef3"/>
+      <stop offset=".5" stop-color="#7d8894"/>
+      <stop offset="1" stop-color="#2b323b"/>
+    </linearGradient>
+    <linearGradient id="g-caliper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0303c"/>
+      <stop offset="1" stop-color="#7c0b14"/>
+    </linearGradient>
+    <radialGradient id="g-hot" cx="50%" cy="50%" r="50%">
+      <stop offset=".72" stop-color="#3a3f46"/>
+      <stop offset=".86" stop-color="#ff6a2b"/>
+      <stop offset=".93" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#3a3f46"/>
+    </radialGradient>
+    <linearGradient id="g-paint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a0a10"/>
+      <stop offset=".42" stop-color="#a3121d"/>
+      <stop offset=".5" stop-color="#ff8c94"/>
+      <stop offset=".56" stop-color="#a3121d"/>
+      <stop offset="1" stop-color="#2a0508"/>
+    </linearGradient>
+    <linearGradient id="g-hud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4fd1e8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#4fd1e8"/>
+      <stop offset="1" stop-color="#4fd1e8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Headlight -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-headlight" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0a0d11"/>
+    <path d="M0 210 C90 150 230 118 400 120 L400 300 L0 300Z" fill="url(#g-body)"/>
+    <path d="M0 210 C90 150 230 118 400 120" fill="none" stroke="#4b5561" stroke-width="1.5"/>
+    <path class="beam" d="M120 175 L400 40 L400 250Z" fill="url(#g-beam)"/>
+    <path d="M40 200 C80 160 170 140 250 142 C262 150 262 176 248 186 C170 192 100 204 52 222Z" fill="#05070a" stroke="#5e6a78" stroke-width="1.5"/>
+    <path d="M62 206 C110 176 170 162 238 160" fill="none" stroke="#bff1ff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="200" cy="174" r="34" fill="url(#g-lamp)"/>
+    <circle cx="200" cy="174" r="11" fill="#fff"/>
+    <circle cx="128" cy="186" r="20" fill="url(#g-lamp)" opacity=".8"/>
+    <path d="M0 262 L400 262" stroke="#4fd1e8" stroke-opacity=".18"/>
+  </symbol>
+
+  <!-- Wheel with brake -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-wheel" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0a0d11"/>
+    <ellipse cx="200" cy="286" rx="170" ry="10" fill="#4fd1e8" opacity=".08"/>
+    <circle cx="200" cy="150" r="128" fill="#101317"/>
+    <circle cx="200" cy="150" r="128" fill="none" stroke="#262c34" stroke-width="2"/>
+    <circle cx="200" cy="150" r="100" fill="#15191f"/>
+    <circle cx="200" cy="150" r="78" fill="url(#g-hot)" opacity=".9"/>
+    <g fill="#0a0d11">
+      <circle cx="200" cy="86" r="3"/><circle cx="246" cy="105" r="3"/><circle cx="264" cy="150" r="3"/>
+      <circle cx="246" cy="195" r="3"/><circle cx="200" cy="214" r="3"/><circle cx="154" cy="195" r="3"/>
+      <circle cx="136" cy="150" r="3"/><circle cx="154" cy="105" r="3"/>
+    </g>
+    <path d="M232 66 A90 90 0 0 1 284 118 L262 128 A66 66 0 0 0 222 88Z" fill="url(#g-caliper)" stroke="#ff5a63" stroke-width="1"/>
+    <g class="spin">
+      <circle cx="200" cy="150" r="100" fill="none" stroke="url(#g-rim)" stroke-width="7"/>
+      <g stroke="url(#g-rim)" stroke-width="9" stroke-linecap="round">
+        <line x1="200" y1="128" x2="200" y2="54"/>
+        <line x1="200" y1="128" x2="200" y2="54" transform="rotate(72 200 150)"/>
+        <line x1="200" y1="128" x2="200" y2="54" transform="rotate(144 200 150)"/>
+        <line x1="200" y1="128" x2="200" y2="54" transform="rotate(216 200 150)"/>
+        <line x1="200" y1="128" x2="200" y2="54" transform="rotate(288 200 150)"/>
+      </g>
+      <circle cx="200" cy="150" r="24" fill="#20262e" stroke="#9aa5b1" stroke-width="2"/>
+      <circle cx="200" cy="150" r="7" fill="#b3121f"/>
+    </g>
+  </symbol>
+
+  <!-- Hot brake rotor close-up -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-brake" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0a0d11"/>
+    <circle cx="120" cy="330" r="260" fill="url(#g-hot)"/>
+    <circle cx="120" cy="330" r="200" fill="#1a1e24"/>
+    <g fill="#0a0d11">
+      <circle cx="210" cy="130" r="5"/><circle cx="250" cy="160" r="5"/><circle cx="282" cy="196" r="5"/>
+      <circle cx="160" cy="112" r="5"/><circle cx="110" cy="106" r="5"/><circle cx="305" cy="238" r="5"/>
+    </g>
+    <path d="M250 40 C320 70 368 128 384 196 L330 214 C318 162 284 120 232 96Z" fill="url(#g-caliper)"/>
+    <path d="M262 64 C312 90 346 134 360 182" fill="none" stroke="#ff8c94" stroke-width="2" opacity=".7"/>
+    <rect x="298" y="120" width="34" height="10" rx="2" transform="rotate(35 315 125)" fill="#7c0b14"/>
+  </symbol>
+
+  <!-- Paint with water beads -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-paint" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="url(#g-paint)"/>
+    <path d="M-20 210 C120 150 260 150 420 80" fill="none" stroke="#ffd6da" stroke-width="2" opacity=".55"/>
+    <path d="M-20 232 C120 172 260 172 420 102" fill="none" stroke="#4fd1e8" stroke-width="1.5" opacity=".45"/>
+    <g fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".35">
+      <circle cx="80" cy="80" r="14"/><circle cx="140" cy="120" r="7"/><circle cx="300" cy="200" r="18"/>
+      <circle cx="250" cy="70" r="9"/><circle cx="330" cy="120" r="5"/><circle cx="60" cy="230" r="10"/>
+      <circle cx="190" cy="250" r="6"/><circle cx="360" cy="40" r="8"/>
+    </g>
+    <g fill="#fff"><circle cx="75" cy="74" r="3"/><circle cx="293" cy="192" r="4"/><circle cx="246" cy="66" r="2"/><circle cx="56" cy="226" r="2"/></g>
+  </symbol>
+
+  <!-- Cabin / steering wheel and cluster -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-cabin" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0a0d11"/>
+    <path d="M0 120 C120 90 280 90 400 120 L400 300 L0 300Z" fill="#12161b"/>
+    <path d="M110 112 A56 56 0 1 1 110 112.1" fill="none" stroke="#4fd1e8" stroke-opacity=".2" stroke-width="2"/>
+    <circle cx="140" cy="118" r="40" fill="none" stroke="#4fd1e8" stroke-width="2" stroke-opacity=".75" stroke-dasharray="160 400" transform="rotate(140 140 118)"/>
+    <circle cx="260" cy="118" r="40" fill="none" stroke="#b3121f" stroke-width="2" stroke-dasharray="110 400" transform="rotate(140 260 118)"/>
+    <line x1="140" y1="118" x2="168" y2="96" stroke="#eef3f7" stroke-width="2"/>
+    <line x1="260" y1="118" x2="236" y2="102" stroke="#eef3f7" stroke-width="2"/>
+    <circle cx="200" cy="250" r="120" fill="none" stroke="#252b33" stroke-width="22"/>
+    <circle cx="200" cy="250" r="120" fill="none" stroke="#3a424d" stroke-width="2"/>
+    <path d="M86 250 L160 236 L240 236 L314 250" fill="none" stroke="#252b33" stroke-width="24"/>
+    <circle cx="200" cy="250" r="34" fill="#1b2027" stroke="#3a424d" stroke-width="2"/>
+  </symbol>
+
+  <!-- Tire tread -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-tread" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0d1014"/>
+    <g fill="#1d2228" stroke="#2c333c">
+      <path d="M60 0 L150 60 L60 120 L90 120 L180 60 L90 0Z"/>
+      <path d="M60 150 L150 210 L60 270 L90 270 L180 210 L90 150Z"/>
+      <path d="M340 0 L250 60 L340 120 L310 120 L220 60 L310 0Z"/>
+      <path d="M340 150 L250 210 L340 270 L310 270 L220 210 L310 150Z"/>
+    </g>
+    <rect x="192" y="0" width="16" height="300" fill="#07090c"/>
+    <rect x="0" y="0" width="22" height="300" fill="#07090c"/>
+    <rect x="378" y="0" width="22" height="300" fill="#07090c"/>
+  </symbol>
+
+  <!-- Diagnostics dash -->
+  <symbol preserveAspectRatio="xMidYMid slice" id="art-diag" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#0a0d11"/>
+    <rect x="14" y="28" width="372" height="244" rx="10" fill="#11151a" stroke="#2c333c"/>
+    <g stroke="#1b2027"><path d="M14 88H386M14 148H386M14 208H386M76 28V272M138 28V272M200 28V272M262 28V272M324 28V272"/></g>
+    <path d="M30 196 L96 196 L118 132 L150 236 L184 84 L216 196 L370 196" fill="none" stroke="#4fd1e8" stroke-width="3"/>
+    <path d="M30 196 L96 196 L118 132 L150 236 L184 84 L216 196 L370 196" fill="none" stroke="#4fd1e8" stroke-width="10" opacity=".12"/>
+    <g transform="translate(300 48) scale(1.3)" fill="none" stroke="#ffb347" stroke-width="3" stroke-linejoin="round">
+      <path d="M4 14 h8 v-6 h14 l6 6 h10 v18 h-10 l-4 6 h-16 l-4 -6 h-6 v-6 h-4 v-6 h4Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="demo-strip" id="demo-strip" role="note">
+  <p>Design preview by Femik. Names, services and contact details on this page are placeholders until Z2 confirms them.</p>
+  <button type="button" class="demo-strip__close" aria-label="Hide preview notice">Hide</button>
+</div>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top" aria-label="Z2 Auto, back to top">
+    <!-- Logo: brand/logo/z2-auto-primary-on-dark.svg (proposal, pending Bakhtyar approval) -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 249.48 88.00" aria-hidden="true" focusable="false"><g transform="translate(17.00 0) skewX(-12)"><path d="M0 0H60V14H0Z M0 66H60V80H0Z" fill="#EEF3F7"/><path d="M38 14H60L22 66H0Z" fill="#B3121F"/><path d="M68 0H124V44H86V66H124V80H68V36H106V14H68Z" fill="#EEF3F7"/><g fill="#EEF3F7"><path transform="translate(146.00 51.20) scale(0.36)" d="M0 80V10L10 0H44V80H32V52H12V80Z M12 40H32V12H14L12 14Z" fill-rule="evenodd"/><path transform="translate(166.88 51.20) scale(0.36)" d="M0 0H12V68H32V0H44V70L34 80H0Z" fill-rule="evenodd"/><path transform="translate(187.76 51.20) scale(0.36)" d="M0 0H44V12H28V80H16V12H0Z" fill-rule="evenodd"/><path transform="translate(208.64 51.20) scale(0.36)" d="M10 0H44V70L34 80H0V10Z M12 12V68H32V12Z" fill-rule="evenodd"/></g></g></svg>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+    <ul id="nav-list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tour">Garage</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <button type="button" class="sound-toggle" id="sound-toggle" data-on="false">
+      <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-toggle__label">Sound on</span>
+    </button>
+    <a class="btn btn--red btn--small" href="#request">Get a quote</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__place">Calgary, Alberta</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line">Found by</span>
+        <span class="line">word of mouth.</span>
+        <span class="line line--ghost">Now easy to find.</span>
+      </h1>
+      <p class="hero__lead">Z2 Auto is the garage Calgary drivers pass along to each other. Tell us about your car and ask for a quote or a visit in a couple of minutes.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--red" href="#request">Request a quote</a>
+        <a class="btn btn--ghost" href="#services">See what we work on</a>
+      </div>
+    </div>
+
+    <!-- HUD speedometer: decorative, follows scroll progress -->
+    <div class="hud" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="hud__dial">
+        <circle cx="100" cy="100" r="84" class="hud__track"/>
+        <circle cx="100" cy="100" r="84" class="hud__fill" id="hud-fill"/>
+        <g class="hud__ticks" id="hud-ticks"></g>
+        <line x1="100" y1="100" x2="100" y2="34" class="hud__needle" id="hud-needle"/>
+        <circle cx="100" cy="100" r="6" fill="#b3121f"/>
+      </svg>
+      <div class="hud__read">
+        <span class="hud__speed" id="hud-speed">000</span>
+        <span class="hud__unit">km/h</span>
+      </div>
+      <div class="hud__gear"><span id="hud-gear">N</span></div>
+    </div>
+    <a class="hero__scroll" href="#services" aria-label="Scroll to services"><span aria-hidden="true"></span></a>
+  </section>
+
+  <!-- PROOF STRIP: only confirmed facts -->
+  <section class="facts" aria-label="About Z2">
+    <ul>
+      <li><strong>Calgary based</strong><span>Serving drivers across the city <!-- [TO CONFIRM] service area --></span></li>
+      <li><strong>Grown by referral</strong><span>Most customers arrive through a friend</span></li>
+      <li><strong>Online requests</strong><span>Send details any time, from your phone</span></li>
+    </ul>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="services" aria-labelledby="services-title">
+    <div class="section__head">
+      <h2 id="services-title">What we work on</h2>
+      <p class="section__note" data-placeholder="services">Sample service list for layout. The final list will come from Z2.</p>
+    </div>
+    <!-- [TO CONFIRM] Service list, wording and order. -->
+    <ul class="service-grid">
+      <li class="service service--wide">
+        <svg class="service__art" aria-hidden="true"><use href="#art-diag"/></svg>
+        <div class="service__body"><h3>Diagnostics</h3><p>Warning lights, strange noises, or a car that just feels off. Start here.</p></div>
+      </li>
+      <li class="service">
+        <svg class="service__art" aria-hidden="true"><use href="#art-brake"/></svg>
+        <div class="service__body"><h3>Brakes</h3><p>Pads, rotors, fluid and that squeal you have been ignoring.</p></div>
+      </li>
+      <li class="service">
+        <svg class="service__art" aria-hidden="true"><use href="#art-tread"/></svg>
+        <div class="service__body"><h3>Tires and wheels</h3><p>Seasonal changeovers, balancing and wheel checks.</p></div>
+      </li>
+      <li class="service">
+        <svg class="service__art" aria-hidden="true"><use href="#art-wheel"/></svg>
+        <div class="service__body"><h3>Maintenance</h3><p>Oil, filters, fluids and scheduled service.</p></div>
+      </li>
+      <li class="service">
+        <svg class="service__art" aria-hidden="true"><use href="#art-headlight"/></svg>
+        <div class="service__body"><h3>Lights and electrical</h3><p>Bulbs, batteries and wiring gremlins.</p></div>
+      </li>
+      <li class="service service--ask">
+        <div class="service__body">
+          <h3>Something else?</h3>
+          <p>Describe it in your own words. If it is not something Z2 handles, you will hear that up front.</p>
+          <a class="text-link" href="#request">Describe the problem</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- GARAGE TOUR: horizontal travelling on scroll -->
+  <section class="tour" id="tour" aria-labelledby="tour-title">
+    <div class="tour__sticky">
+      <div class="tour__head">
+        <h2 id="tour-title">Up close</h2>
+        <p class="section__note" data-placeholder="photos">Illustrations for now. They will be replaced with photos taken in the Z2 garage.</p>
+        <div class="tour__progress" aria-hidden="true"><span id="tour-bar"></span></div>
+      </div>
+      <ol class="tour__track" id="tour-track">
+        <li class="frame">
+          <svg class="frame__art" aria-hidden="true"><use href="#art-headlight"/></svg>
+          <div class="frame__cap"><h3>Light</h3><p>Headlights, signals and the wiring behind them.</p></div>
+        </li>
+        <li class="frame">
+          <svg class="frame__art" aria-hidden="true"><use href="#art-wheel"/></svg>
+          <div class="frame__cap"><h3>Grip</h3><p>Wheels and tires, checked for the season ahead.</p></div>
+        </li>
+        <li class="frame">
+          <svg class="frame__art" aria-hidden="true"><use href="#art-brake"/></svg>
+          <div class="frame__cap"><h3>Stopping</h3><p>Brakes are the part you want to trust completely.</p></div>
+        </li>
+        <li class="frame">
+          <svg class="frame__art" aria-hidden="true"><use href="#art-paint"/></svg>
+          <div class="frame__cap"><h3>Finish</h3><p>The car goes back the way it came in, or cleaner.</p></div>
+        </li>
+        <li class="frame">
+          <svg class="frame__art" aria-hidden="true"><use href="#art-cabin"/></svg>
+          <div class="frame__cap"><h3>Cabin</h3><p>Dash lights and sensors, read and explained.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: a real sequence, so numbered -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="section__head">
+      <h2 id="how-title">How a visit works</h2>
+      <p class="section__note" data-placeholder="process">Proposed process. Z2 will confirm each step.</p>
+    </div>
+    <!-- [TO CONFIRM] Process steps, reply time, quoting policy. -->
+    <ol class="steps">
+      <li><span class="steps__n" aria-hidden="true">1</span><h3>Tell us about the car</h3><p>Year, make, model and what you are noticing. A photo helps.</p></li>
+      <li><span class="steps__n" aria-hidden="true">2</span><h3>Z2 gets back to you</h3><p>By phone or text, with questions or a time to bring it in.</p></li>
+      <li><span class="steps__n" aria-hidden="true">3</span><h3>Look it over</h3><p>The car is checked and you hear what it needs before work starts.</p></li>
+      <li><span class="steps__n" aria-hidden="true">4</span><h3>Pick it up</h3><p>You get the car back with a plain explanation of what was done.</p></li>
+    </ol>
+  </section>
+
+  <!-- REVIEWS: empty slots, no invented reviews -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <div class="section__head">
+      <h2 id="reviews-title">What drivers say</h2>
+      <p class="section__note" data-placeholder="reviews">Z2 has grown through referrals. Reviews will appear here once customers agree to share them.</p>
+    </div>
+    <!-- [TO CONFIRM] Real reviews, with permission, or a Google Business Profile embed. -->
+    <ul class="review-slots" aria-label="Empty review slots">
+      <li><span class="slot-line"></span><span class="slot-line slot-line--short"></span><span class="slot-who">Review slot</span></li>
+      <li><span class="slot-line"></span><span class="slot-line slot-line--short"></span><span class="slot-who">Review slot</span></li>
+      <li><span class="slot-line"></span><span class="slot-line slot-line--short"></span><span class="slot-who">Review slot</span></li>
+    </ul>
+  </section>
+
+  <!-- REQUEST FORM: demo only -->
+  <section class="section request" id="request" aria-labelledby="request-title">
+    <div class="request__intro">
+      <h2 id="request-title">Request a quote or a visit</h2>
+      <p>Share what you know about the car. Z2 replies with next steps.</p>
+      <p class="request__demo"><strong>Preview form.</strong> Nothing you type here is sent or stored, and no appointment is booked.</p>
+    </div>
+    <form class="form" id="request-form" novalidate>
+      <fieldset class="form__group">
+        <legend>What do you need?</legend>
+        <div class="segmented">
+          <input type="radio" id="need-quote" name="need" value="quote" checked>
+          <label for="need-quote">A quote</label>
+          <input type="radio" id="need-visit" name="need" value="visit">
+          <label for="need-visit">A visit</label>
+        </div>
+      </fieldset>
+
+      <div class="form__row form__row--3">
+        <div class="field"><label for="f-year">Year</label><input id="f-year" name="year" inputmode="numeric" autocomplete="off" placeholder="2016" maxlength="4"></div>
+        <div class="field"><label for="f-make">Make</label><input id="f-make" name="make" autocomplete="off" placeholder="Honda" required></div>
+        <div class="field"><label for="f-model">Model</label><input id="f-model" name="model" autocomplete="off" placeholder="Civic"></div>
+      </div>
+
+      <div class="field">
+        <label for="f-service">Service</label>
+        <select id="f-service" name="service">
+          <option>Not sure yet</option>
+          <option>Diagnostics</option>
+          <option>Brakes</option>
+          <option>Tires and wheels</option>
+          <option>Maintenance</option>
+          <option>Lights and electrical</option>
+          <option>Something else</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-msg">What is happening?</label>
+        <textarea id="f-msg" name="message" rows="4" placeholder="Grinding noise when braking, mostly in the morning."></textarea>
+      </div>
+
+      <div class="form__row form__row--2 visit-only" hidden>
+        <div class="field"><label for="f-day">Preferred day</label><input id="f-day" name="day" type="date"></div>
+        <div class="field">
+          <label for="f-time">Time of day</label>
+          <select id="f-time" name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select>
+        </div>
+      </div>
+      <p class="field__hint visit-only" hidden>A preferred day is a request, not a booking. Z2 confirms the time with you.</p>
+
+      <div class="form__row form__row--2">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="tel" required aria-describedby="f-contact-hint"><span class="field__hint" id="f-contact-hint">However you prefer to hear back.</span></div>
+      </div>
+
+      <button class="btn btn--red btn--block" type="submit">Send request</button>
+      <div class="form__result" id="form-result" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+  </section>
+
+  <!-- FUTURE MODULES: concept only -->
+  <section class="section future" aria-labelledby="future-title">
+    <div class="section__head">
+      <h2 id="future-title">Ideas for later</h2>
+      <p class="section__note">Concepts to discuss with Z2. None of these are available on the site yet.</p>
+    </div>
+    <ul class="future-grid">
+      <li class="concept">
+        <span class="concept__tag">Concept</span>
+        <h3>Live job status</h3>
+        <p>A link by text that shows where the car is in the bay, without calling.</p>
+        <ol class="status-demo" aria-label="Example job status, concept only">
+          <li class="done">Checked in</li><li class="done">Inspecting</li><li class="now">Waiting for your OK</li><li>In the bay</li><li>Ready</li>
+        </ol>
+      </li>
+      <li class="concept">
+        <span class="concept__tag">Concept</span>
+        <h3>Online booking</h3>
+        <p>Pick an open slot on Z2's real calendar instead of sending a request.</p>
+      </li>
+      <li class="concept">
+        <span class="concept__tag">Concept</span>
+        <h3>Inspection report with photos</h3>
+        <p>See what the technician saw, with photos and notes, before saying yes.</p>
+      </li>
+      <li class="concept">
+        <span class="concept__tag">Concept</span>
+        <h3>Your car's history</h3>
+        <p>Past visits and upcoming maintenance for each vehicle, in one place.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__info">
+      <h2 id="contact-title">Find Z2</h2>
+      <!-- [TO CONFIRM] Address, phone, email, hours, social links. -->
+      <dl class="contact__list">
+        <div><dt>Area</dt><dd>Calgary, Alberta</dd></div>
+        <div><dt>Address</dt><dd class="pending">Coming soon</dd></div>
+        <div><dt>Phone</dt><dd class="pending">Coming soon</dd></div>
+        <div><dt>Email</dt><dd class="pending">Coming soon</dd></div>
+        <div><dt>Hours</dt><dd class="pending">Coming soon</dd></div>
+      </dl>
+      <a class="btn btn--red" href="#request">Request a quote</a>
+    </div>
+    <figure class="contact__map" aria-label="Map placeholder">
+      <svg viewBox="0 0 400 300" aria-hidden="true" class="map-art">
+        <rect width="400" height="300" fill="#0e1216"/>
+        <g stroke="#1f252d" stroke-width="2">
+          <path d="M0 40h400M0 95h400M0 150h400M0 205h400M0 260h400M50 0v300M120 0v300M190 0v300M260 0v300M330 0v300"/>
+        </g>
+        <path d="M0 230 C90 200 140 120 230 110 S360 60 400 20" stroke="#2a4a57" stroke-width="10" fill="none" opacity=".7"/>
+        <path d="M-10 175 L410 120" stroke="#3a424d" stroke-width="6"/>
+        <g class="map-pin"><circle cx="210" cy="150" r="26" fill="#b3121f" opacity=".18"/><circle cx="210" cy="150" r="9" fill="#b3121f" stroke="#eef3f7" stroke-width="2"/></g>
+      </svg>
+      <figcaption>Map placeholder. The pin is not a real location.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Z2 Auto, Calgary. Design preview, not a live business page.</p>
+  <p>Site and brand proposal by <a href="https://femik.ca" rel="noopener">Femik</a>. <a href="brand/">Brand guide</a></p>
+  <a class="text-link" href="#top">Back to top</a>
+</footer>
+
+<script src="js/sound.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
