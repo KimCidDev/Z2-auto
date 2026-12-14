@@ -3,8 +3,9 @@
 Mockup da Femik para o Bakhtyar (oficina em Calgary, conhecida por indicação). Apresentação: **15 dez 2026**.
 Site público em inglês canadense. Documentação em português.
 
-- Site (GitHub Pages): `https://kimciddev.github.io/z2-auto/`
-- Guia de marca: `https://kimciddev.github.io/z2-auto/brand/`
+- Site (GitHub Pages): `https://kimciddev.github.io/Z2-auto/`
+- Guia de marca: `https://kimciddev.github.io/Z2-auto/brand/`
+- Endereço com **Z maiúsculo** (o repo é `Z2-auto`; o Pages diferencia maiúsculas)
 - Kit de marca para baixar: `brand/z2-auto-brand-kit.zip` (detalhes em `brand/README.md`)
 
 O site está com `noindex`: é uma prévia e não deve aparecer no Google.

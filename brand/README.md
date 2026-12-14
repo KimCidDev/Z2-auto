@@ -1,4 +1,4 @@
-# Z2 Auto: kit de marca (proposta v1, 14 dez 2026)
+# Z2 Auto: kit de marca (proposta v2, 14 dez 2026)
 
 Proposta da Femik para o Bakhtyar. **Status: aguarda aprovação dele.** Nada aqui é registro de marca nem pesquisa de anterioridade.
 
@@ -6,7 +6,9 @@ Proposta da Femik para o Bakhtyar. **Status: aguarda aprovação dele.** Nada aq
 - Kit para baixar: `brand/z2-auto-brand-kit.zip` (SVG, PNG, paleta e este README)
 
 ## Conceito
-O traço vermelho dentro do Z é o rastro de uma lanterna traseira no asfalto molhado à noite. O 2 é quadrado, desenhado como os dígitos de um painel. As duas letras se inclinam 12° para a frente, e "AUTO" segue a mesma geometria chanfrada. O desenho é todo em vetores, sem depender de fonte, então funciona em placa, bordado, adesivo e tela.
+O traço vermelho dentro do Z é o rastro de uma lanterna traseira no asfalto molhado à noite. A base do Z continua por baixo do 2, como uma faixa de estrada, e une os dois caracteres numa marca só. O 2 é uma curva contínua. Tudo se inclina 12° para a frente. "AUTO" é traço fino, espaçado, desenhado à mão (não é fonte).
+
+**v2 (14 dez):** saiu o visual de "visor digital" da v1 (2 quadrado e AUTO em blocos). A v1 está guardada em `brand/archive/v1/`. Próximos ajustes virão das orientações do Kim. O desenho é todo em vetores, sem depender de fonte, então funciona em placa, bordado, adesivo e tela.
 
 ## Arquivos
 | Peça | SVG (`logo/`) | PNG (`png/`) |
