@@ -10,6 +10,6 @@ window.Z2_CONFIG = {
   whatsapp: null,                  // [TO CONFIRM] no WhatsApp button until there is a number
   address: null,                   // [TO CONFIRM] exact address, area only, or after booking
   hours: null,                     // [TO CONFIRM]
-  instagram: 'https://www.instagram.com/_mh_zai/',   // [TO CONFIRM] personal profile: OK to link from the business site?
-  tiktok: 'https://www.tiktok.com/@bestusecar',     // [TO CONFIRM] OK to link?
+  instagram: null,                 // personal profile: not linked (Kim, 18 Dec 2026)
+  tiktok: 'https://www.tiktok.com/@bestusecar',     // confirmed by Kim, 18 Dec 2026
 };

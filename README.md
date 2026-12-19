@@ -28,6 +28,19 @@ A v1 (14 dez) foi descartada pelo Kim. A v2 segue o briefing completo e a emenda
 - **Fonte:** Saira (OFL) embutida em `fonts/`, com subset latino.
 - **Marca v3:** em `brand/` (veja `brand/README.md`).
 
+## Ajustes de 18 dez 2026 (noite, feedback do Kim)
+- **Marca:** logo v3 e paleta aprovados pelo Kim.
+- **SEO:**
+  - o H1 virou "Auto repair, body work and tires in Calgary.", e "Built by reputation." passou a texto de apoio;
+  - `<title>` e `meta description` agora citam serviços e cidade;
+  - JSON-LD `AutoRepair` só com fatos confirmados.
+  - No lançamento: tirar o `noindex` e completar o JSON-LD (endereço, telefone, horário, url).
+- **Identidade:** a frase "Afghan roots. Calgary roads." foi recusada e removida; a referência fica só nas cores. Linhas tricolores com brilho verde agora abrem as seções principais.
+- **Redes:** só o TikTok (@bestusecar). O Instagram pessoal saiu do site; na barra do celular ficam "Quote" + "Watch on TikTok", até haver WhatsApp.
+- **Processo real:** WhatsApp → combinar uma data → levar o carro → ele verifica. O passo 4 ("Hear what he found") e o pós-verificação ficam para confirmar.
+- **Pendências da reunião:** Project Femik, `claude/z2-auto-pendencias.md`.
+- **Carro do hero:** Mustang 1969 de vecarz (CC BY 4.0, uso comercial com crédito). Aguarda o .glb completo para entrar, com o crédito no rodapé.
+
 ## Estrutura da página (briefing §6)
 1. **Barra superior:** logo, Services, Process, Used cars, About, FAQ, Contact, botão de som (desligado) e "Request a quote".
    - No celular, a barra fixa embaixo mostra Quote + Message on Instagram (o único contato real hoje).
@@ -84,8 +97,8 @@ Tudo fica em **`js/config.js`**: nome, e-mail, telefone, WhatsApp, endereço, ho
 - Quais serviços ele faz, terceiriza ou não faz; marcas e modelos atendidos
 - Processo real: orçamento, aprovação antes do serviço, pagamento, garantia
 - Frases "Built by reputation" e "Known by referral. Now easier to find."
-- Texto do About e a linha "Afghan roots. Calgary roads. Work built on reputation."
-- Uso do Instagram pessoal (@_mh_zai) e do TikTok no site
+- Texto do About
+- Número de WhatsApp (é o canal real hoje) e o que acontece depois da verificação
 - Foto do Bakhtyar, fotos reais de trabalhos, depoimentos com permissão
 - Respostas do FAQ
 
