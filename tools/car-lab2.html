@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Z2 car lab</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../js/vendor/three.module.min.js","three/addons/":"../js/vendor/addons/"}}</script>
+</head><body><canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Offline renderer for the hero film: loads the licensed car (vecarz, CC BY 4.0) into the Z2 studio.
+import * as THREE from 'three';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createStage } from '../js/studio/stage.js';
+const cv = document.getElementById('c');
+const st = createStage(cv, { env: { green: .45, redFloor: .7 } });
+st.lights.kick.intensity = .3; st.lights.kick.position.set(3.2, .9, -.6); st.lights.kick.lookAt(0, .4, 0); st.lights.rim.intensity = 3.6;
+st.contact.visible = false;
+const info = {};
+// Model 2: OBJ + PBR textures (body atlas "Mustang_*", lights/glass atlas "2_*").
+const TL = new THREE.TextureLoader(), D = 'models/mustang2/';
+const tex = (f, srgb) => { const t = TL.load(D + f); t.flipY = true; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const bodyMat = new THREE.MeshPhysicalMaterial({
+  map: tex('Mustang_BaseColor_z2.jpg', true), metalnessMap: tex('Mustang_Metal.jpg'), metalness: 1,
+  roughnessMap: tex('Mustang_Roughness.jpg'), roughness: 1, normalMap: tex('Mustang_Normal.jpg'),
+  aoMap: tex('AO.jpg'), aoMapIntensity: 1, clearcoat: .9, clearcoatRoughness: .04, envMapIntensity: 1.1 });
+const partsMat = new THREE.MeshPhysicalMaterial({ map: tex('2_BaseColor_z2.jpg', true), metalnessMap: tex('2_Metal.jpg'), metalness: .6, roughness: .25, clearcoat: .6, transparent: false });
+const lensMat = new THREE.MeshPhysicalMaterial({ map: tex('2_glass.jpg', true), color: 0xffffff, metalness: 0, roughness: .05, clearcoat: 1, emissive: 0xffffff, emissiveMap: tex('2_glass.jpg', true), emissiveIntensity: .25 });
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x050607, metalness: 0, roughness: .03, clearcoat: 1, transparent: true, opacity: .55 });
+window.MATS = { bodyMat, partsMat, lensMat, glassMat };
+new OBJLoader().load(D + 'mesh.obj', (obj) => {
+  const car = obj;
+  car.traverse(o => {
+    if (!o.isMesh) return;
+    // smooth the shading of the low-poly body, keep real creases (> 35°) sharp
+    if (window.CREASE !== 0) { const groups = o.geometry.groups.slice(); o.geometry = toCreasedNormals(o.geometry, (window.CREASE || 60) * Math.PI / 180); groups.forEach(gr => o.geometry.addGroup(gr.start, gr.count, gr.materialIndex)); }
+    o.geometry.setAttribute('uv1', o.geometry.attributes.uv);   // aoMap uses uv1
+    const pick = (n) => n === 'surfaceShader9SG' ? bodyMat : n === 'surfaceShader12SG' ? lensMat : n === 'surfaceShader11SG' ? glassMat : partsMat;
+    if (Array.isArray(o.material)) o.material = o.material.map(m => pick(m.name)); else o.material = pick(o.material.name);
+  });
+  const box = new THREE.Box3().setFromObject(car); const size = box.getSize(new THREE.Vector3());
+  info.rawSize = size.toArray();
+  const s = 4.65 / Math.max(size.x, size.z); car.scale.setScalar(s);
+  const b2 = new THREE.Box3().setFromObject(car); const c = b2.getCenter(new THREE.Vector3());
+  car.position.x -= c.x; car.position.z -= c.z; car.position.y -= b2.min.y;
+  car.updateMatrixWorld(true);
+  // Remove maker emblems (grille pony, hood letters, any badge on the tail): small isolated pieces in those zones.
+  const zones = [
+    { name: 'grille', test: (p) => Math.abs(p.x) < .25 && p.z > 2.05 && p.y > .48 && p.y < .7 },
+    { name: 'hood-letters', test: (p) => Math.abs(p.x) < .45 && p.z > 2.08 && p.y > .66 && p.y < .76 },
+    { name: 'tail', test: (p) => p.z < -2.1 && p.y > .45 && p.y < .8 && Math.abs(p.x) < .5 },
+    { name: 'fender', test: (p) => Math.abs(p.x) > .75 && p.y > .45 && p.y < .8 && Math.abs(p.z) > 1.3 },
+  ];
+  const removed = {};
+  car.traverse(o => {
+    if (!o.isMesh) return;
+    const g = o.geometry, pos = g.attributes.position, n = pos.count;   // non-indexed triangle soup from OBJLoader
+    const key = new Map(), rep = new Int32Array(n);
+    for (let i = 0; i < n; i++) { const k = Math.round(pos.getX(i) * 400) + ',' + Math.round(pos.getY(i) * 400) + ',' + Math.round(pos.getZ(i) * 400); if (!key.has(k)) key.set(k, i); rep[i] = key.get(k); }
+    const par = new Int32Array(n).map((_, i) => i);
+    const find = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+    for (let t = 0; t < n; t += 3) { const a = find(rep[t]); par[find(rep[t + 1])] = a; par[find(rep[t + 2])] = a; }
+    const comp = new Map(), v = new THREE.Vector3();
+    for (let i = 0; i < n; i++) { const r = find(rep[i]); v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); let c = comp.get(r); if (!c) comp.set(r, { min: v.clone(), max: v.clone() }); else { c.min.min(v); c.max.max(v); } }
+    const kill = new Set();
+    comp.forEach((c, r) => {
+      const sz = c.max.clone().sub(c.min), ctr = c.min.clone().add(c.max).multiplyScalar(.5);
+      if (Math.max(sz.x, sz.y, sz.z) > .32) return;
+      const z = zones.find(zz => zz.test(ctr)); if (z) { kill.add(r); removed[z.name] = (removed[z.name] || 0) + 1; }
+    });
+    if (!kill.size) return;
+    // collapse killed triangles to zero area (keeps groups/material indices intact)
+    for (let t = 0; t < n; t += 3) if (kill.has(find(rep[t]))) for (let k = 0; k < 3; k++) pos.setXYZ(t + k, 0, 0, 0);
+    pos.needsUpdate = true;
+  });
+  info.removed = removed;
+  window.car = car; st.scene.add(car);
+  const b3 = new THREE.Box3().setFromObject(car); info.box = [b3.min.toArray(), b3.max.toArray()];
+  let tris = 0; car.traverse(o => { if (o.isMesh) tris += o.geometry.attributes.position.count / 3; }); info.tris = tris;
+  THREE.DefaultLoadingManager.onLoad = () => { window.ready = true; };
+  setTimeout(() => { window.ready = true; }, 8000);
+}, undefined, (e) => { window.err = String(e); });
+window.st = st; window.THREE = THREE; window.info = info;
+window.uvAt = (px, py, w = 1280, h = 720) => {
+  const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(px / w * 2 - 1, -(py / h * 2 - 1)), st.camera);
+  const hit = rc.intersectObject(window.car, true)[0];
+  return hit ? [hit.object.material.name || '', +hit.uv.x.toFixed(4), +hit.uv.y.toFixed(4), hit.point.toArray().map(v => +v.toFixed(3))] : null;
+};
+// ---- hero film: four slow lateral travellings, dip to black between them ----
+const FILM = [
+  { label: 'Grip', p0: [1.78, .31, 2.05], p1: [1.72, .34, .9], t0: [.74, .3, 1.45], t1: [.74, .31, 1.3], fov: 30 },
+  { label: 'Lines', p0: [2.35, .98, -1.7], p1: [2.35, .96, .7], t0: [.8, .7, -.7], t1: [.8, .7, 1.5], fov: 30, env: [-.35, .55] },
+  { label: 'Light', p0: [1.55, .62, 3.25], p1: [1.02, .6, 3.45], t0: [.52, .56, 2.2], t1: [.46, .56, 2.26], fov: 26 },
+  { label: 'Profile', p0: [3.7, .5, 1.1], p1: [3.7, .58, -1.1], t0: [0, .58, .55], t1: [0, .58, -.55], fov: 36 },
+];
+window.FILM = FILM;
+const ease = (k) => .5 - .5 * Math.cos(Math.PI * k);
+window.filmFrame = (shot, k, opts = {}) => {
+  const s = FILM[shot], e = ease(k), lerp = (a, b) => a.map((v, i) => v + (b[i] - v) * e);
+  const w = opts.w || 1600, h = opts.h || 900;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; st.renderer.setPixelRatio(1); st.resize(w, h); }
+  st.camera.fov = s.fov; st.camera.filmOffset = opts.offset ?? -5; st.camera.updateProjectionMatrix();
+  st.camera.position.set(...lerp(s.p0, s.p1)); st.camera.lookAt(new THREE.Vector3(...lerp(s.t0, s.t1)));
+  st.scene.environmentRotation.y = s.env ? s.env[0] + (s.env[1] - s.env[0]) * e : 0;
+  const fade = Math.min(1, k / .09, (1 - k) / .09);       // dip to black at both ends
+  st.renderer.toneMappingExposure = Math.max(0, fade);
+  st.composer.render();
+  return cv.toDataURL('image/jpeg', .93);
+};
+window.view = (p, t, opts = {}) => {
+  const w = opts.w || 1280, h = opts.h || 720;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; st.renderer.setPixelRatio(1); st.resize(w, h); }
+  st.camera.fov = opts.fov || 32; st.camera.updateProjectionMatrix();
+  st.camera.position.set(...p); st.camera.lookAt(new THREE.Vector3(...t));
+  st.scene.environmentRotation.y = opts.env || 0;
+  st.composer.render();
+  return opts.data ? cv.toDataURL('image/jpeg', .9) : true;
+};
+</script></body></html>
