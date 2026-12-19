@@ -1,100 +1,135 @@
-# Z2 Auto: mockup do site v1 + identidade visual
+# Z2 Auto — Website Mockup
 
-Mockup da Femik para o Bakhtyar (oficina em Calgary, conhecida por indicação). Apresentação: **15 dez 2026**.
-Site público em inglês canadense. Documentação em português.
+A cinematic, mobile-first concept website created by Femik for a Calgary automotive business. This repository contains a presentation mockup; booking, payments, inventory and customer accounts are future modules and are not live in this version.
 
-- Site (GitHub Pages): `https://kimciddev.github.io/Z2-auto/`
-- Guia de marca: `https://kimciddev.github.io/Z2-auto/brand/`
-- Endereço com **Z maiúsculo** (o repo é `Z2-auto`; o Pages diferencia maiúsculas)
-- Kit de marca para baixar: `brand/z2-auto-brand-kit.zip` (detalhes em `brand/README.md`)
+---
 
-O site está com `noindex`: é uma prévia e não deve aparecer no Google.
+Documentação interna em português (Femik). Site público em inglês canadense.
+- **Site:** https://kimciddev.github.io/Z2-auto/ — com **Z maiúsculo**; em minúsculas dá 404.
+- **Guia de marca:** https://kimciddev.github.io/Z2-auto/brand/
+- **Briefing:** Project Femik, `claude/z2-auto-briefing.md` e `claude/z2-auto-emenda-visual.md`.
+- O site está com `noindex`, porque é uma prévia.
 
-## Direção
-"Need for Speed Underground encontra oficina premium": asfalto molhado à noite, preto/grafite, branco gelo, vermelho profundo, neon contido, close-ups e microinterações de painel. O site deve ser rápido e desejável, mas claro para quem só quer pedir orçamento.
+## Versão 2 (18 dez 2026)
+A v1 (14 dez) foi descartada pelo Kim. A v2 segue o briefing completo e a emenda de cores:
 
-## Estrutura (`index.html`)
-1. Faixa de aviso de prévia (pode ser fechada)
-2. Cabeçalho: logo, menu, **Sound on** (desligado por padrão), "Get a quote"
-3. Hero: canvas de rua molhada à noite (chuva, rastros de farol e lanterna, reflexos), título, 2 CTAs, velocímetro HUD que acompanha o scroll
-4. Faixa de fatos (só o que é verdade: Calgary, indicação, pedido online)
-5. Serviços (lista de exemplo)
-6. "Up close": travelling horizontal no scroll (farol, roda, freio, pintura, cabine)
-7. Como funciona (4 passos propostos)
-8. Avaliações: espaços vazios, nenhuma avaliação inventada
-9. Formulário de orçamento/visita (demo)
-10. Ideias para depois (módulos futuros, selo "Concept")
-11. Contato: "Calgary, Alberta" e o resto como "Coming soon"; mapa ilustrativo
-12. Rodapé com crédito à Femik e link para o guia de marca
+- **Hero 3D em Three.js (r170):**
+  - É um estúdio escuro: faixas de softbox brancas, contraluz vermelha e um toque esmeralda.
+  - Mostra peças modeladas por código (roda usinada, pneu com banda de rodagem, disco perfurado com pinça vermelha, lateral de carroceria com gotas, farol com anel de LED).
+  - Faz quatro travellings laterais em loop: Grip, Stopping power, Finish, Light.
+- **Loader:** a mesma roda gira do repouso até os raios se fundirem (blur rotacional em shader), e então a página abre.
+  - Dura de 2,3 a 4,2 s no máximo, tem botão "Skip intro" (ou Esc) e aparece só uma vez por sessão.
+  - Com movimento reduzido, não há loader e o hero vira um quadro fixo.
+  - Sem WebGL, aparece o pôster estático.
+- **Imagens dos cards:** renderizadas pelo mesmo estúdio (`tools/stills.html`). São todas originais e conceituais.
+- **Bibliotecas embutidas** em `js/vendor/`, sem CDN:
+  - Three.js r170, licença MIT, em `THREE-LICENSE.txt`.
+  - GSAP 3.15 + ScrollTrigger, sob a licença padrão gratuita da GSAP.
+- **Fonte:** Saira (OFL) embutida em `fonts/`, com subset latino.
+- **Marca v3:** em `brand/` (veja `brand/README.md`).
 
-## Separação do escopo
-**1. Entra no mockup gratuito**
-- Página inicial completa, responsiva, navegável por teclado
-- Identidade visual: logo, símbolo, selo, paleta, tipografia, guia e kit
-- Hero animado, HUD, travelling "Up close", sons opcionais
-- Formulário com validação, que não envia nada
+## Estrutura da página (briefing §6)
+1. **Barra superior:** logo, Services, Process, Used cars, About, FAQ, Contact, botão de som (desligado) e "Request a quote".
+   - No celular, a barra fixa embaixo mostra Quote + Message on Instagram (o único contato real hoje).
+2. **Hero:** "Built by reputation.", subtítulo, 2 CTAs, "Known by referral. Now easier to find.", Calgary, AB e Personal service.
+3. **Serviços:** os 6 serviços declarados no formulário.
+   - Cada um tem detalhes: Good for, What we check, What affects the quote.
+   - "Ask about this service" já preenche o formulário.
+4. **Processo:** 4 passos numa trilha HUD que acende em verde.
+5. **Used cars:**
+   - TikTok @bestusecar;
+   - formulário de interesse (demo);
+   - inventário futuro, marcado "Sample layout — not current inventory", sem nenhum dado fictício.
+6. **About:** texto proposto, espaço para a foto (com permissão) e a frase "Afghan roots. Calgary roads." marcada como proposta para aprovação.
+7. **Follow the work:** Instagram, TikTok e espaços vazios para trabalhos e depoimentos reais.
+8. **Orçamento:** formulário completo.
+   - As fotos ficam só no aparelho (prévia local).
+   - Tem caixa de consentimento.
+   - Ao enviar, mostra: "This is a concept form. Online requests will be activated in the next phase."
+   - O agendamento aparece como conceito.
+9. **FAQ:** 9 perguntas; o que não foi confirmado aparece como "Z2 will confirm".
+10. **Módulos futuros (Concept):** agendamento, status do serviço, catálogo de pneus, inventário, página para frotas.
+11. **CTA final + rodapé:** "Concept mockup by Femik. Services, availability and pricing to be confirmed."
 
-**2. Só como prévia conceitual (selo "Concept" no site)**
-- Status do serviço em tempo real
-- Agendamento online com agenda real
-- Relatório de inspeção com fotos
-- Histórico do veículo
+## (1) Mockup gratuito · (2) Prévia conceitual · (3) Não prometido
+1. **Mockup gratuito:**
+   - página completa;
+   - marca v3 aplicada;
+   - hero 3D e loader;
+   - serviços, processo, FAQ;
+   - links sociais;
+   - formulários visuais sem envio.
+2. **Prévia conceitual:**
+   - inventário de usados;
+   - agendamento online;
+   - status do serviço;
+   - catálogo de pneus;
+   - página para empresas e frotas.
+3. **Não prometido:**
+   - preço, garantia, certificação, licenciamento, prazo, "same-day" ou "24/7";
+   - avaliações e depoimentos;
+   - estoque real, financiamento, pagamento online;
+   - agendamento confirmado, chat automático;
+   - atendimento em outros idiomas;
+   - endereço, telefone, horário.
 
-**3. Não prometido em lugar nenhum**
-- Preços, promoções, garantia, certificações, prazos de entrega ou de resposta
-- Avaliações ou depoimentos
-- Estoque/venda de carros
-- Pagamento online, confirmação de agendamento, envio real do formulário
-- Endereço, telefone, e-mail, horários, área atendida exata
+## Onde trocar dados
+Tudo fica em **`js/config.js`**: nome, e-mail, telefone, WhatsApp, endereço, horário, Instagram, TikTok.
+- `null` = não confirmado. A página mostra "To be confirmed" e nunca inventa.
+- O nome da marca nos SVGs muda em `tools/gen_logo.py` (`NAME`).
 
 ## Placeholders `[TO CONFIRM]`
-Visíveis ao cliente como texto neutro ("Coming soon", "Sample service list…", "Proposed process…", "Review slot", "Map placeholder").
+- Nome oficial (Z2 vs ZZ) e o significado de "MJ"
+- E-mail público (Z2auto@hotmail.com veio do formulário), telefone, WhatsApp, horário, endereço/área
+- Quais serviços ele faz, terceiriza ou não faz; marcas e modelos atendidos
+- Processo real: orçamento, aprovação antes do serviço, pagamento, garantia
+- Frases "Built by reputation" e "Known by referral. Now easier to find."
+- Texto do About e a linha "Afghan roots. Calgary roads. Work built on reputation."
+- Uso do Instagram pessoal (@_mh_zai) e do TikTok no site
+- Foto do Bakhtyar, fotos reais de trabalhos, depoimentos com permissão
+- Respostas do FAQ
 
-| Item | Onde | Como aparece hoje |
-|---|---|---|
-| Aprovação final de nome, logo e paleta | `index.html`, `/brand` | Proposta v1 |
-| Lista de serviços e textos | Serviços, select do formulário | "Sample service list for layout…" |
-| Processo de atendimento, prazo de retorno, política de orçamento | Como funciona | "Proposed process…" |
-| Fotos reais da oficina | Serviços, "Up close" | Ilustrações SVG originais |
-| Avaliações (com permissão) ou Google Business Profile | Avaliações | 3 espaços vazios |
-| Endereço, telefone, e-mail, horário | Contato | "Coming soon" |
-| Área atendida | Faixa de fatos | "Serving drivers across the city" |
-| Canal de recebimento do formulário | Formulário | "Preview only. Nothing was sent." |
-| Redes sociais | Rodapé / guia de marca | Ausentes / "Handle to confirm" |
-| Domínio | — | GitHub Pages |
+## Imagens conceituais
+Todas as imagens (`assets/img/`) e o hero são renders do estúdio 3D da Femik: não mostram trabalho real, carro dele, nem antes/depois. Nenhuma marca de montadora aparece.
 
-## Decisões que só o Bakhtyar pode tomar
-1. Aprovar (ou pedir ajustes) no nome "Z2 Auto", no logo, nas cores e nas fontes
-2. Lista de serviços, e o que a Z2 **não** faz (ex.: pintura/funilaria, vidros, venda de carros)
-3. Dados públicos: endereço exato ou só "Calgary"; telefone; e-mail; horários; WhatsApp/SMS
-4. Por onde os pedidos chegam: e-mail, SMS, WhatsApp ou um sistema
-5. Se mostra preço ("a partir de") ou só orçamento sob consulta
-6. Prazo de resposta que ele consegue cumprir (só entra no site se ele garantir)
-7. Política de orçamento antes do serviço e de garantia (só entram por escrito)
-8. Fotos: sessão na oficina (Femik) ou fotos dele; e se o próprio Bakhtyar aparece no site
-9. Pedir avaliações aos clientes de indicação e criar o Google Business Profile
-10. Quais módulos futuros (se algum) quer orçar
-11. Domínio (ex.: z2auto.ca: verificar disponibilidade) e e-mail profissional
-12. Sons no site: manter como opção ou remover
+## Carro no hero (opcional, fase seguinte)
+`tools/blender/z2_hero_travellings.py` monta no Blender 4.2+ (Cycles) o mesmo estúdio e quatro travellings sobre um carro importado. O script esconde emblemas por padrão e imprime os comandos `ffmpeg` para WebM/MP4.
+- **Só com carro licenciado:**
+  - o Mustang 1967 do Sketchfab (ZIRODESIGN) não tem licença pública nem download, então seria preciso comprar com o autor;
+  - o `vipertest.glb` tem nomes de materiais com padrão de modelo extraído de jogo e não deve ser usado.
+- O melhor caminho é um carro do próprio Bakhtyar, fotografado ou escaneado com permissão.
+- Script não testado pelo Claude (não há Blender no ambiente dele).
 
-## Arquivos
+## Rodar localmente
 ```
-index.html            página
-css/style.css         estilos (tokens da marca no :root)
-js/hero.js            canvas do hero (para fora da tela e em aba oculta; quadro fixo com reduced-motion)
-js/main.js            menu, HUD, travelling, formulário demo, botão de som
-js/sound.js           efeitos sintetizados (WebAudio); nada é criado antes do clique em "Sound on"
-assets/               favicon, apple-touch-icon, og-image
-brand/                guia de marca, logos SVG/PNG, zip, README
-tools/                scripts que geram o logo e os PNG
+python3 -m http.server 8000     # na pasta do repositório; abrir http://localhost:8000
 ```
+Precisa de servidor (módulos ES), não abre via `file://`. Publicação: GitHub Pages, branch `main`, pasta raiz.
 
-## Testes feitos (14 dez 2026)
-- Desktop 1440×900 e mobile 390×844 (Chromium headless), capturas revisadas
-- Teclado: ordem de Tab, skip link, foco visível, menu mobile com Esc, erros do formulário anunciados (`aria-invalid` + `aria-describedby` + `role=status`)
-- `prefers-reduced-motion`: sem travelling, giro, reveal ou animações; hero vira quadro fixo; "Up close" vira lista vertical
-- Contraste (WCAG): texto principal 17:1, secundário 6,5:1, botão 6,2:1, campos com borda ≥3:1
-- Links: todas as âncoras internas e arquivos do guia/kit existem
-- Performance: sem imagens pesadas no site (arte em SVG/canvas); canvas limitado a DPR 1,5 e pausado fora da tela
+## Ferramentas
+| Arquivo | O que faz |
+|---|---|
+| `tools/stills.html` | renderiza as imagens dos cards e o pôster (`snap(name, w, h)`) |
+| `tools/lab.html` | bancada para ajustar câmeras e luz |
+| `tools/gen_logo.py` | gera os SVGs da marca (fontTools) |
+| `tools/gen_guide.py` | gera `brand/index.html` |
+| `tools/export_png.py` | PNGs da marca, ícones e `assets/img/og.jpg` (Playwright) |
+| `tools/blender/z2_hero_travellings.py` | travellings no Blender para um carro licenciado |
 
-**Limitação do teste:** o ambiente de teste não acessava o Google Fonts. As capturas usaram uma fonte condensada substituta, mais larga que a Saira Condensed. No navegador real a tipografia fica mais estreita. Conferir uma vez no celular antes da reunião.
+## Testes (18 dez 2026, Chromium com WebGL por software)
+- Desktop 1440×900 e celular 390×844, revisados por capturas; nada vaza para os lados em 320, 390, 768 e 1024 px.
+- **Teclado:**
+  - skip link, ordem lógica e foco visível (verde claro);
+  - detalhes dos serviços com `aria-expanded`;
+  - menu do celular fecha com Esc;
+  - erros do formulário ligados por `aria-describedby`, com foco no primeiro erro.
+- **Som:** nenhum AudioContext existe antes do clique em "Sound on".
+- **`prefers-reduced-motion`:** sem loader, sem travellings, sem revelações; o hero vira um quadro fixo.
+- **Sem WebGL:** classe `no-webgl`, pôster estático, sem loader.
+- **Contraste (WCAG):**
+  - texto 18,7:1; secundário 10:1; terciário ≥5,5:1;
+  - etiquetas verdes ≥7,6:1; botão vermelho 5,7:1;
+  - bordas de campo ≥3,8:1.
+- **Links:** 27 no site e 28 no guia, nenhum quebrado.
+- **Peso:** ~1,5 MB sem compressão na primeira carga (Three.js ~690 KB, comprimido pelo Pages). O pôster aparece antes do 3D. O canvas pausa fora da tela, com DPR ≤ 1,75 (≤ 1,25 e sem bloom no celular).
+- **Limitação:** o teste de performance foi feito com GPU por software. Conferir num celular real antes da reunião.

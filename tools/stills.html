@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Z2 stills</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../js/vendor/three.module.min.js","three/addons/":"../js/vendor/addons/"}}</script>
+</head><body><canvas id="c" width="1200" height="900"></canvas>
+<script type="module">
+// Renders the concept images used on the page (service cards, hero poster).
+// Run in a browser: window.snap(name, w, h) returns a WebP data URL.
+import * as THREE from 'three';
+import { createStage } from '../js/studio/stage.js';
+import * as P from '../js/studio/parts.js';
+const cv = document.getElementById('c');
+const st = createStage(cv);
+const m = P.makeMaterials();
+const wheel = P.buildWheel(m); wheel.position.set(0, .335, 0); st.scene.add(wheel);
+const body = P.buildBodySide(m); st.scene.add(body);
+st.scene.add(P.buildBeads(m, body.userData.zOf));
+const lamp = P.buildHeadlight(m); lamp.position.set(3, .6, 0); st.scene.add(lamp);
+const shield = P.buildWindshield(m); shield.position.set(-3, .9, 0); shield.rotation.x = -.35; st.scene.add(shield);
+const S = {
+  mechanical: { p: [.3, .5, .5], t: [.06, .45, 0], spin: .3 },
+  body:       { p: [.95, .7, .9], t: [-.2, .62, .15], env: .35, fov: 28 },
+  tires:      { p: [.62, .2, .7], t: [-.02, .3, .05], spin: .1 },
+  detailing:  { p: [.24, .82, .58], t: [.08, .78, .2], env: .15 },
+  windshield: { p: [-2.62, 1.12, .78], t: [-2.84, .92, 0], env: -.4 },
+  used:       { p: [3.3, .64, .44], t: [3.02, .6, 0] },
+  poster:     { p: [.6, .21, .69], t: [-.04, .3, .05], spin: .2 },
+};
+window.snap = (name, w, h) => {
+  const s = S[name];
+  cv.width = w; cv.height = h; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  st.renderer.setPixelRatio(1); st.resize(w, h);
+  st.camera.fov = s.fov || 32; st.camera.updateProjectionMatrix();
+  st.camera.position.set(...s.p); st.camera.lookAt(new THREE.Vector3(...s.t));
+  st.scene.environmentRotation.y = s.env || 0;
+  wheel.userData.spin.rotation.z = s.spin || 0;
+  m.drl.emissiveIntensity = 3.2; m.lamp.emissiveIntensity = 1.6;
+  st.composer.render();
+  return cv.toDataURL('image/webp', .86);
+};
+window.ready = true;
+</script></body></html>

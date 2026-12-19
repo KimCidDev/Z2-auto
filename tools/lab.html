@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Z2 studio lab</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"../js/vendor/three.module.min.js","three/addons/":"../js/vendor/addons/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createStage } from '../js/studio/stage.js';
+import * as P from '../js/studio/parts.js';
+const st = createStage(document.getElementById('c'));
+const m = P.makeMaterials();
+const wheel = P.buildWheel(m); wheel.position.set(0, .335, 0); st.scene.add(wheel);
+const body = P.buildBodySide(m); st.scene.add(body);
+const beads = P.buildBeads(m, body.userData.zOf); st.scene.add(beads);
+const lamp = P.buildHeadlight(m); lamp.position.set(3, .6, 0); st.scene.add(lamp);
+const shield = P.buildWindshield(m); shield.position.set(-3, .9, 0); st.scene.add(shield);
+st.resize(innerWidth, innerHeight);
+const shots = {
+  wide:    { p: [.1, .5, 2.6], t: [0, .45, 0] },
+  tire:    { p: [.55, .24, .75], t: [0, .3, .05] },
+  caliper: { p: [.28, .52, .55], t: [.05, .45, 0] },
+  body:    { p: [1.3, .78, .62], t: [-.4, .62, .18] },
+  beads:   { p: [.25, .8, .62], t: [.1, .78, .2] },
+  lamp:    { p: [3.25, .66, .42], t: [3, .6, 0] },
+  shield:  { p: [-2.7, 1.0, .9], t: [-2.85, .92, 0] },
+  face:    { p: [0, .335, 1.55], t: [0, .335, 0] },
+};
+window.shot = (name, opts = {}) => {
+  const s = shots[name]; st.camera.position.set(...s.p); st.camera.lookAt(new THREE.Vector3(...s.t));
+  if (opts.fov) { st.camera.fov = opts.fov; st.camera.updateProjectionMatrix(); }
+  m.drl.emissiveIntensity = opts.drl ?? 3; m.lamp.emissiveIntensity = opts.lamp ?? 1.5;
+  if (opts.blur !== undefined) { st.spinBlur.enabled = opts.blur > 0; st.spinBlur.uniforms.amount.value = opts.blur; st.spinBlur.uniforms.radius.value = opts.radius ?? .33; }
+  if (opts.envRot !== undefined) st.scene.environmentRotation.y = opts.envRot;
+  wheel.userData.spin.rotation.z = opts.spin ?? 0;
+  st.composer.render();
+  return true;
+};
+window.ready = true;
+</script></body></html>

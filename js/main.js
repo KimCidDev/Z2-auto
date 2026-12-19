@@ -1,167 +1,140 @@
-/* Z2 Auto — page behaviour. No data leaves the page: the request form is a preview. */
+/* Z2 Auto — page behaviour. The forms are concept only: nothing is sent, stored or booked. */
 (function () {
-  "use strict";
-  var root = document.documentElement;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var snd = window.Z2Sound || { play: function () {}, isOn: function () { return false; }, setOn: function () { return false; } };
+  var cfg = window.Z2_CONFIG || {};
+  var snd = window.Z2Sound || { play: function () {}, isOn: function () { return false; }, set: function () { return false; } };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // One orchestrated entrance for the hero
-  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("is-loaded"); }); });
-
-  /* Demo notice */
-  var strip = $("#demo-strip");
-  $(".demo-strip__close").addEventListener("click", function () { strip.hidden = true; $(".brand").focus(); });
-
-  /* Header state */
-  var header = $(".site-header");
-
-  /* Mobile nav */
-  var navBtn = $(".nav-toggle"), navList = $("#nav-list");
-  function setNav(open) {
-    navBtn.setAttribute("aria-expanded", String(open));
-    navList.classList.toggle("is-open", open);
-    navBtn.textContent = open ? "Close" : "Menu";
-  }
-  navBtn.addEventListener("click", function () { setNav(navBtn.getAttribute("aria-expanded") !== "true"); });
-  $$("#nav-list a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && navBtn.getAttribute("aria-expanded") === "true") { setNav(false); navBtn.focus(); }
+  /* config: name, city and links come from one place; unconfirmed values stay neutral */
+  $$('[data-site]').forEach(function (el) {
+    var k = el.getAttribute('data-site'), v = cfg[k];
+    if (v) { el.textContent = v; el.classList.remove('tbc'); }
   });
+  $$('[data-link]').forEach(function (a) { var v = cfg[a.getAttribute('data-link')]; if (v) a.href = v; });
+  if (cfg.name) document.title = document.title.replace('Z2 Auto', cfg.name);
 
-  /* Current section in nav */
-  var navLinks = $$(".site-nav a");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          if (a.getAttribute("href") === "#" + en.target.id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    ["services", "tour", "how", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-  }
-
-  /* HUD speedometer — decorative, maps page scroll to 0–240 km/h */
-  var ticks = $("#hud-ticks"), needle = $("#hud-needle"), fill = $("#hud-fill"), speedEl = $("#hud-speed"), gearEl = $("#hud-gear");
-  var NS = "http://www.w3.org/2000/svg";
-  for (var i = 0; i <= 24; i++) {
-    var ang = (-225 + i * 11.25) * Math.PI / 180, major = i % 4 === 0;
-    var r1 = major ? 70 : 74, r2 = 79, l = document.createElementNS(NS, "line");
-    l.setAttribute("x1", 100 + r1 * Math.cos(ang)); l.setAttribute("y1", 100 + r1 * Math.sin(ang));
-    l.setAttribute("x2", 100 + r2 * Math.cos(ang)); l.setAttribute("y2", 100 + r2 * Math.sin(ang));
-    if (major) l.setAttribute("class", i >= 20 ? "major redline" : "major"); else if (i >= 20) l.setAttribute("class", "redline");
-    ticks.appendChild(l);
-  }
-  var gearSections = ["services", "tour", "how", "request", "contact"].map(function (id) { return document.getElementById(id); });
-  var ARC = 395.8;
-
-  /* Tour: horizontal travelling driven by vertical scroll */
-  var tour = $("#tour"), track = $("#tour-track"), bar = $("#tour-bar"), frames = $$(".frame"), lastFrame = -1;
-
-  function updateTour() {
-    if (!tour) return;
-    var r = tour.getBoundingClientRect(), vh = window.innerHeight;
-    var total = r.height - vh, p = Math.min(1, Math.max(0, -r.top / (total || 1)));
-    if (reduce.matches) { track.style.transform = ""; return; }
-    var max = track.scrollWidth - window.innerWidth;
-    track.style.transform = "translate3d(" + (-max * p).toFixed(1) + "px,0,0)";
-    bar.style.width = (p * 100).toFixed(1) + "%";
-    var idx = Math.min(frames.length - 1, Math.round(p * (frames.length - 1)));
-    frames.forEach(function (f, k) {
-      f.classList.toggle("is-active", k === idx);
-      var art = f.firstElementChild, off = (k / (frames.length - 1) - p) * 60;
-      art.style.setProperty("--px", off.toFixed(1) + "px");
-    });
-    if (idx !== lastFrame && lastFrame !== -1 && r.top < 0 && r.bottom > vh) snd.play("whoosh");
-    lastFrame = idx;
-  }
-
-  var ticking = false;
+  /* header */
+  var top = $('.top'), dock = $('.dock'), hero = $('.hero');
   function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-      var p = max > 0 ? Math.min(1, y / max) : 0;
-      header.classList.toggle("is-scrolled", y > 20);
-      var kmh = Math.round(p * 240);
-      speedEl.textContent = ("00" + kmh).slice(-3);
-      needle.style.transform = "rotate(" + (-135 + p * 270) + "deg)";
-      fill.style.strokeDasharray = (ARC * p).toFixed(1) + " 527.8";
-      var gear = "N";
-      gearSections.forEach(function (s, k) { if (s && s.getBoundingClientRect().top < window.innerHeight * .5) gear = String(k + 1); });
-      gearEl.textContent = gear;
-      updateTour();
-    });
+    var y = scrollY;
+    top.classList.toggle('is-solid', y > 40);
+    if (dock && hero) dock.classList.toggle('is-on', y > hero.offsetHeight * .6);
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* Sound: off until the visitor explicitly turns it on */
-  var sBtn = $("#sound-toggle"), sLabel = $(".sound-toggle__label", sBtn);
-  sBtn.addEventListener("click", function () {
-    var on = snd.setOn(!snd.isOn());
-    sBtn.dataset.on = String(on);
-    sLabel.textContent = on ? "Sound off" : "Sound on";
-    if (on) snd.play("ignite");
-  });
-  $$(".btn, .text-link").forEach(function (b) {
-    b.addEventListener("pointerenter", function () { snd.play("tick"); });
-  });
+  var menu = $('.top__menu'), list = $('#nav-list');
+  function setMenu(open) { menu.setAttribute('aria-expanded', String(open)); list.classList.toggle('is-open', open); menu.textContent = open ? 'Close' : 'Menu'; }
+  menu.addEventListener('click', function () { setMenu(menu.getAttribute('aria-expanded') !== 'true'); });
+  $$('#nav-list a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
 
-  /* Request form — preview only. Nothing is sent, stored or booked. */
-  var form = $("#request-form"), result = $("#form-result");
-  var visitOnly = $$(".visit-only", form);
-  $$('input[name="need"]', form).forEach(function (r) {
-    r.addEventListener("change", function () {
-      var visit = $("#need-visit").checked;
-      visitOnly.forEach(function (el) { el.hidden = !visit; });
-      snd.play("tick");
+  var links = $$('.top__nav a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['services', 'process', 'used-cars', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* service details (disclosure) */
+  $$('.card__more').forEach(function (b) {
+    var panel = b.nextElementSibling, id = 'd-' + Math.random().toString(36).slice(2, 8);
+    panel.id = id; b.setAttribute('aria-controls', id);
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open)); panel.hidden = !open; b.textContent = open ? 'Hide details' : 'Details';
+      snd.play('tick');
     });
   });
-  var day = $("#f-day");
-  if (day) { var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); day.min = t.toISOString().slice(0, 10); }
+  /* "Ask about this service" pre-fills the quote form */
+  $$('[data-ask]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = $('#q-service'), want = a.getAttribute('data-ask');
+      $$('option', sel).forEach(function (o) { if (o.textContent === want) sel.value = o.value; });
+      setTimeout(function () { $('#q-name').focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    });
+  });
 
-  function setError(input, msg) {
-    var id = input.id + "-err", old = document.getElementById(id);
-    if (old) old.remove();
-    var described = (input.getAttribute("aria-describedby") || "").split(" ").filter(function (x) { return x && x !== id; });
+  /* forms */
+  function setErr(input, msg) {
+    var id = input.id + '-err', old = document.getElementById(id); if (old) old.remove();
     if (msg) {
-      var p = document.createElement("p"); p.className = "field__err"; p.id = id; p.textContent = msg;
-      input.insertAdjacentElement("afterend", p);
-      input.setAttribute("aria-invalid", "true"); described.push(id);
-    } else input.removeAttribute("aria-invalid");
-    if (described.length) input.setAttribute("aria-describedby", described.join(" ")); else input.removeAttribute("aria-describedby");
+      var p = document.createElement('p'); p.className = 'err'; p.id = id; p.textContent = msg;
+      (input.closest('.field') || input.parentNode).appendChild(p);
+      input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', ((input.getAttribute('aria-describedby') || '') + ' ' + id).trim());
+    } else {
+      input.removeAttribute('aria-invalid');
+      var d = (input.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== id; }).join(' ');
+      d ? input.setAttribute('aria-describedby', d) : input.removeAttribute('aria-describedby');
+    }
   }
-
-  form.addEventListener("submit", function (e) {
+  var qf = $('#quote-form'), qmsg = $('#quote-msg');
+  qf.addEventListener('submit', function (e) {
     e.preventDefault();
-    var checks = [
-      [$("#f-make"), "Add the make of the car, for example Honda."],
-      [$("#f-name"), "Add your name so Z2 knows who to reply to."],
-      [$("#f-contact"), "Add a phone number or an email address."]
-    ];
-    var firstBad = null;
-    checks.forEach(function (c) {
-      var bad = !c[0].value.trim();
-      setError(c[0], bad ? c[1] : "");
-      if (bad && !firstBad) firstBad = c[0];
-    });
-    var year = $("#f-year");
-    if (year.value && !/^(19|20)\d{2}$/.test(year.value.trim())) { setError(year, "Use a four-digit year, for example 2016."); firstBad = firstBad || year; }
-    else setError(year, "");
-    if (firstBad) { result.innerHTML = ""; firstBad.focus(); return; }
-
-    var visit = $("#need-visit").checked;
-    result.innerHTML = "<strong>Preview only. Nothing was sent.</strong><span>On the live site, this " +
-      (visit ? "visit request" : "quote request") + " would go to Z2, who would reply to confirm. No appointment has been booked.</span>";
-    result.focus();
-    snd.play("confirm");
+    var checks = [['#q-name', 'Add your name so Z2 knows who to reply to.'], ['#q-contact', 'Add a phone number or an email address.'], ['#q-make', 'Add the make of the car, for example Honda.']];
+    var first = null;
+    checks.forEach(function (c) { var el = $(c[0]), bad = !el.value.trim(); setErr(el, bad ? c[1] : ''); if (bad && !first) first = el; });
+    var yr = $('#q-year');
+    if (yr.value && !/^(19|20)\d{2}$/.test(yr.value.trim())) { setErr(yr, 'Use a four-digit year, for example 2016.'); first = first || yr; } else setErr(yr, '');
+    var cons = $('#q-consent');
+    if (!cons.checked) { setErr(cons, 'Tick the box so Z2 may contact you about this request.'); first = first || cons; } else setErr(cons, '');
+    if (first) { qmsg.textContent = ''; first.focus(); return; }
+    qmsg.textContent = 'This is a concept form. Online requests will be activated in the next phase.';
+    qmsg.focus(); snd.play('chime');
   });
-  $$("input, textarea", form).forEach(function (el) { el.addEventListener("input", function () { if (el.getAttribute("aria-invalid")) setError(el, ""); }); });
+  $$('input, textarea', qf).forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) setErr(el, ''); }); el.addEventListener('change', function () { if (el.getAttribute('aria-invalid')) setErr(el, ''); }); });
+
+  /* photo previews stay on the device: object URLs only, nothing uploaded */
+  var photos = $('#q-photos'), prev = $('#q-previews');
+  photos.addEventListener('change', function () {
+    $$('img', prev).forEach(function (i) { URL.revokeObjectURL(i.src); });
+    prev.innerHTML = '';
+    Array.prototype.slice.call(photos.files || [], 0, 6).forEach(function (f) {
+      if (!/^image\//.test(f.type)) return;
+      var img = document.createElement('img'); img.alt = 'Selected photo preview: ' + f.name; img.src = URL.createObjectURL(f); prev.appendChild(img);
+    });
+  });
+
+  var inf = $('#interest-form');
+  inf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = $('.form__msg', inf); m.textContent = 'This is a concept form. Online requests will be activated in the next phase.'; m.focus(); snd.play('chime');
+  });
+
+  /* sound: never starts on its own */
+  var sBtn = $('#sound'), sLbl = $('.sound__label', sBtn);
+  sBtn.addEventListener('click', function () {
+    var v = snd.set(!snd.isOn()); sBtn.dataset.on = String(v); sLbl.textContent = v ? 'Sound off' : 'Sound on';
+    sBtn.setAttribute('aria-label', v ? 'Sound is on. Turn sound off' : 'Turn sound on');
+    if (v) snd.play('key');
+  });
+  sBtn.setAttribute('aria-label', 'Turn sound on');
+  $$('.btn').forEach(function (b) { b.addEventListener('pointerenter', function () { snd.play('tick'); }); });
+
+  /* motion: section reveals, process lights, a light sweep on the tricolor rules */
+  var gsap = window.gsap, ST = window.ScrollTrigger;
+  var steps = $$('.track li');
+  if (!gsap || !ST || reduce) { steps.forEach(function (s) { s.classList.add('is-lit'); }); return; }
+  gsap.registerPlugin(ST);
+  $$('.sec__head, .card, .tile, .track li, .slot, .modules li, .about__frame, .about__copy, .quote__form, .faq__list, .final .wrap > *').forEach(function (el) {
+    el.classList.add('reveal');
+    ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'transform' }); } });
+  });
+  steps.forEach(function (s, i) { ST.create({ trigger: s, start: 'top 75%', once: true, onEnter: function () { setTimeout(function () { s.classList.add('is-lit'); }, i * 160); } }); });
+  $$('.sec__head .rule, .about__copy .rule').forEach(function (r) {
+    gsap.fromTo(r, { width: 0 }, { width: 120, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } });
+  });
+  /* hero copy enters first, then the picture does the rest */
+  var copy = $$('.hero__copy > *');
+  var go = function () { gsap.from(copy, { opacity: 0, x: -30, duration: 1, ease: 'power3.out', stagger: .08 }); };
+  var html = document.documentElement;
+  if (html.classList.contains('is-loading')) {
+    var mo = new MutationObserver(function () { if (!html.classList.contains('is-loading')) { mo.disconnect(); go(); } });
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+  } else go();
 })();
