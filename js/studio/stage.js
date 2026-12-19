@@ -11,7 +11,8 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 export const COLORS = { red: 0xc1121f, redDeep: 0x780000, green: 0x0b7a4b, ice: 0xf4f6f5 };
 
 // Reflection environment: an invisible room with emissive softboxes, baked once with PMREM.
-function studioEnvironment(renderer) {
+function studioEnvironment(renderer, o = {}) {
+  const g = o.green ?? 1.4, rf = o.redFloor ?? 1.1;
   const room = new THREE.Scene();
   room.background = new THREE.Color(0x000000);
   const box = (w, h, color, intensity, pos, rot = [0, 0, 0]) => {
@@ -32,16 +33,16 @@ function studioEnvironment(renderer) {
   box(.12, 3.2, 0xffffff, 2.5, [2.9, 1.4, 4.2], [0, -Math.PI * .85, 0]);
   // red rim light, behind and to the left
   box(1.2, 3.5, COLORS.red, 5, [-5, 1.6, -2.5], [0, Math.PI / 3, 0]);
-  box(6, .2, COLORS.red, 1.1, [0, .3, -5], [0, 0, 0]);
+  box(6, .2, COLORS.red, rf, [0, .3, -5], [0, 0, 0]);
   // faint emerald kicker, low on the right (2–4% of the image at most)
-  box(.6, 2.2, COLORS.green, 1.4, [5.5, 1.1, 1.5], [0, -Math.PI / 2.4, 0]);
+  box(.6, 2.2, COLORS.green, g, [5.5, 1.1, 1.5], [0, -Math.PI / 2.4, 0]);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const env = pmrem.fromScene(room, .035).texture;
   pmrem.dispose();
   return env;
 }
 
-export function createStage(canvas, { quality = 'high' } = {}) {
+export function createStage(canvas, { quality = 'high', env = {} } = {}) {
   const low = quality === 'low';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !low, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.75));
@@ -52,7 +53,7 @@ export function createStage(canvas, { quality = 'high' } = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x050607);
   scene.fog = new THREE.Fog(0x050607, 3.5, 9);
-  scene.environment = studioEnvironment(renderer);
+  scene.environment = studioEnvironment(renderer, env);
   scene.environmentIntensity = 1;
 
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, .02, 40);

@@ -28,6 +28,17 @@ A v1 (14 dez) foi descartada pelo Kim. A v2 segue o briefing completo e a emenda
 - **Fonte:** Saira (OFL) embutida em `fonts/`, com subset latino.
 - **Marca v3:** em `brand/` (veja `brand/README.md`).
 
+## Hero com o Mustang (18 dez 2026, 22h)
+- **Filme do hero (`assets/video/`):** 4 travellings de 5 s (Grip, Lines, Light, Profile), renderizados quadro a quadro no estúdio Three.js (`tools/car-lab.html` + `tools/film.py`) e codificados em WebM (VP9) e MP4 (H.264), em 1440 e 960 px. O HUD acompanha o vídeo.
+- **Carro:** "Ford Mustang John Bowe 1969 | www.vecarz.com" (https://skfb.ly/pxVwR) por vecarz, CC BY 4.0. O crédito fica no rodapé do site, com a indicação das alterações.
+- **Alterações feitas no modelo (no render, sem editar o arquivo):**
+  - a pintura de corrida, com logos de patrocinadores reais (Wilson Security, autObarn, Shannons, CAT, nº 18), foi trocada por preto com fundo esmeralda;
+  - a textura do pneu, com letras de marca, virou borracha lisa;
+  - placas e adesivos foram ocultados;
+  - os emblemas da Ford (grade, capô, letras da tampa traseira) foram removidos da malha.
+- O `.glb` (32 MB) **não vai para o repositório** (`tools/models/`, no `.gitignore`). Baixar de novo do Sketchfab para re-renderizar.
+- **Loader corrigido:** antes, o pôster antigo aparecia por trás e se misturava com a roda nova. Agora a tela começa preta, a luz sobe sobre a roda parada, a roda acelera até os raios se fundirem, e o loader cede ao filme. O Three.js agora só desenha a roda, o que deixa o hero mais leve.
+
 ## Ajustes de 18 dez 2026 (noite, feedback do Kim)
 - **Marca:** logo v3 e paleta aprovados pelo Kim.
 - **SEO:**

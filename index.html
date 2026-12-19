@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/Saira.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/Saira-Italic.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/img/hero-poster.webp" as="image">
+<link rel="preload" href="assets/img/hero-poster.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
 <script>(function(d){d.classList.add('js','is-loading');setTimeout(function(){d.classList.remove('is-loading');var l=document.getElementById('loader');if(l)l.classList.add('is-done');},5000);})(document.documentElement);</script>
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
@@ -56,7 +56,8 @@
   <!-- 6.2 HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
-      <img class="hero__poster" src="assets/img/hero-poster.webp" alt="" width="1920" height="1080">
+      <!-- Hero film: rendered by Femik in the Z2 studio from "Ford Mustang John Bowe 1969 | www.vecarz.com" by vecarz (CC BY 4.0), repainted, livery and emblems removed. -->
+      <video class="hero__video" id="hero-video" muted playsinline loop preload="auto" poster="assets/img/hero-poster.webp" tabindex="-1"></video>
       <canvas class="hero__canvas" id="hero-canvas"></canvas>
       <div class="hero__grain"></div>
     </div>
@@ -385,6 +386,7 @@
   </div>
   <span class="rule rule--wide" aria-hidden="true"></span>
   <p class="wrap foot__note">Concept mockup by <a href="https://femik.ca" rel="noopener">Femik</a>. Services, availability and pricing to be confirmed.</p>
+  <p class="wrap foot__note foot__credit">Hero car reference: “<a href="https://skfb.ly/pxVwR" rel="noopener">Ford Mustang John Bowe 1969 | www.vecarz.com</a>” by vecarz, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener license">Creative Commons Attribution 4.0</a>. Repainted, with livery and emblems removed, and rendered by Femik. The car is a visual reference only; Z2 Auto is not affiliated with Ford.</p>
 </footer>
 
 <!-- Mobile action bar: quote + TikTok. [LAUNCH] swap TikTok for WhatsApp once the number is confirmed -->

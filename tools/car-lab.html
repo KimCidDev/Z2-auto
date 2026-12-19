@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Z2 car lab</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../js/vendor/three.module.min.js","three/addons/":"../js/vendor/addons/"}}</script>
+</head><body><canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Offline renderer for the hero film: loads the licensed car (vecarz, CC BY 4.0) into the Z2 studio.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createStage } from '../js/studio/stage.js';
+const cv = document.getElementById('c');
+const st = createStage(cv, { env: { green: .45, redFloor: .7 } });
+st.lights.kick.intensity = .3; st.lights.kick.position.set(3.2, .9, -.6); st.lights.kick.lookAt(0, .4, 0); st.lights.rim.intensity = 3.6;
+st.contact.visible = false;
+const info = {};
+new GLTFLoader().load('models/mustang.glb', (g) => {
+  const car = g.scene;
+  const box = new THREE.Box3().setFromObject(car); const size = box.getSize(new THREE.Vector3());
+  info.rawSize = size.toArray(); info.rawMin = box.min.toArray();
+  const s = 4.65 / Math.max(size.x, size.z); car.scale.setScalar(s);
+  const b2 = new THREE.Box3().setFromObject(car); const c = b2.getCenter(new THREE.Vector3());
+  car.position.x -= c.x; car.position.z -= c.z; car.position.y -= b2.min.y;
+  const mats = {};
+  car.traverse(o => { if (o.isMesh) { const m = o.material; mats[m.name] = (mats[m.name] || 0) + 1; o.castShadow = false; } });
+  info.mats = mats;
+  // Z2 treatment: no livery, no sponsor or maker logos, no plates. Deep emerald-black clearcoat.
+  const paint = new THREE.MeshPhysicalMaterial({ color: 0x07110d, metalness: .62, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.15 });
+  const rubber = new THREE.MeshPhysicalMaterial({ color: 0x0d0d0e, roughness: .82, metalness: 0 });
+  car.traverse(o => {
+    if (!o.isMesh) return;
+    const n = o.material.name;
+    if (n === 'carpaint') o.material = paint;
+    if (n === 'tire') o.material = rubber;
+    if (/^LicPlate/.test(n) || ['blue', 'material', 'white'].includes(n)) o.visible = false;
+    if (n === 'chrome') { o.material.color.set(0xffffff); o.material.roughness = .05; }
+  });
+  window.paint = paint;
+  // Remove maker emblems: small isolated chrome pieces in the grille, hood and tail-panel zones.
+  car.updateMatrixWorld(true);
+  const zones = [
+    { name: 'grille', test: (p) => Math.abs(p.x) < .3 && p.z > 2.0 && p.y > .4 && p.y < .7 },
+    { name: 'hood', test: (p) => p.y > .68 && p.z > 1.3 && p.z < 2.25 },
+    { name: 'tail', test: (p) => p.z < -2.05 && p.y > .5 && Math.abs(p.x) < .62 },
+    { name: 'fender', test: (p) => Math.abs(p.x) > .7 && p.y > .45 && p.y < .75 && Math.abs(p.z) > 1.2 },
+  ];
+  const removed = {};
+  car.traverse(o => {
+    if (!o.isMesh || !o.geometry.index || !['chrome', 'material_15', 'mirror'].includes(o.material.name)) return;
+    const g = o.geometry, pos = g.attributes.position, idx = g.index.array, n = pos.count;
+    // merge split vertices by position, then union-find over triangles
+    const key = new Map(), rep = new Int32Array(n);
+    for (let i = 0; i < n; i++) { const k = Math.round(pos.getX(i) * 50) + ',' + Math.round(pos.getY(i) * 50) + ',' + Math.round(pos.getZ(i) * 50); if (!key.has(k)) key.set(k, i); rep[i] = key.get(k); }
+    const par = new Int32Array(n).map((_, i) => i);
+    const find = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+    for (let t = 0; t < idx.length; t += 3) { const a = find(rep[idx[t]]), b = find(rep[idx[t + 1]]), c = find(rep[idx[t + 2]]); par[b] = a; par[find(c)] = a; }
+    const comp = new Map(), v = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const r = find(rep[i]); v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+      let c = comp.get(r); if (!c) { c = { min: v.clone(), max: v.clone() }; comp.set(r, c); } else { c.min.min(v); c.max.max(v); }
+    }
+    const kill = new Set();
+    comp.forEach((c, r) => {
+      const size = c.max.clone().sub(c.min), ctr = c.min.clone().add(c.max).multiplyScalar(.5);
+      if (Math.max(size.x, size.y, size.z) > .2) return;
+      const z = zones.find(zz => zz.test(ctr)); if (z) { kill.add(r); removed[z.name] = (removed[z.name] || 0) + 1; }
+    });
+    if (!kill.size) return;
+    const keep = [];
+    for (let t = 0; t < idx.length; t += 3) if (!kill.has(find(rep[idx[t]]))) keep.push(idx[t], idx[t + 1], idx[t + 2]);
+    g.setIndex(keep);
+  });
+  info.removedEmblemParts = removed;
+  window.car = car; st.scene.add(car);
+  const b3 = new THREE.Box3().setFromObject(car); info.box = [b3.min.toArray(), b3.max.toArray()];
+  window.ready = true;
+}, undefined, (e) => { window.err = String(e); });
+window.st = st; window.THREE = THREE; window.info = info;
+// ---- hero film: four slow lateral travellings, dip to black between them ----
+const FILM = [
+  { label: 'Grip', p0: [1.78, .31, 2.05], p1: [1.72, .34, .9], t0: [.74, .3, 1.45], t1: [.74, .31, 1.3], fov: 30 },
+  { label: 'Lines', p0: [2.35, .98, -1.7], p1: [2.35, .96, .7], t0: [.8, .7, -.7], t1: [.8, .7, 1.5], fov: 30, env: [-.35, .55] },
+  { label: 'Light', p0: [1.55, .62, 3.25], p1: [1.02, .6, 3.45], t0: [.52, .56, 2.2], t1: [.46, .56, 2.26], fov: 26 },
+  { label: 'Profile', p0: [3.7, .5, 1.1], p1: [3.7, .58, -1.1], t0: [0, .58, .55], t1: [0, .58, -.55], fov: 36 },
+];
+window.FILM = FILM;
+const ease = (k) => .5 - .5 * Math.cos(Math.PI * k);
+window.filmFrame = (shot, k, opts = {}) => {
+  const s = FILM[shot], e = ease(k), lerp = (a, b) => a.map((v, i) => v + (b[i] - v) * e);
+  const w = opts.w || 1600, h = opts.h || 900;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; st.renderer.setPixelRatio(1); st.resize(w, h); }
+  st.camera.fov = s.fov; st.camera.filmOffset = opts.offset ?? -5; st.camera.updateProjectionMatrix();
+  st.camera.position.set(...lerp(s.p0, s.p1)); st.camera.lookAt(new THREE.Vector3(...lerp(s.t0, s.t1)));
+  st.scene.environmentRotation.y = s.env ? s.env[0] + (s.env[1] - s.env[0]) * e : 0;
+  const fade = Math.min(1, k / .09, (1 - k) / .09);       // dip to black at both ends
+  st.renderer.toneMappingExposure = Math.max(0, fade);
+  st.composer.render();
+  return cv.toDataURL('image/jpeg', .93);
+};
+window.view = (p, t, opts = {}) => {
+  const w = opts.w || 1280, h = opts.h || 720;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; st.renderer.setPixelRatio(1); st.resize(w, h); }
+  st.camera.fov = opts.fov || 32; st.camera.updateProjectionMatrix();
+  st.camera.position.set(...p); st.camera.lookAt(new THREE.Vector3(...t));
+  st.scene.environmentRotation.y = opts.env || 0;
+  st.composer.render();
+  return opts.data ? cv.toDataURL('image/jpeg', .9) : true;
+};
+</script></body></html>
