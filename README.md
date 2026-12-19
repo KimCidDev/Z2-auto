@@ -28,7 +28,17 @@ A v1 (14 dez) foi descartada pelo Kim. A v2 segue o briefing completo e a emenda
 - **Fonte:** Saira (OFL) embutida em `fonts/`, com subset latino.
 - **Marca v3:** em `brand/` (veja `brand/README.md`).
 
-## Hero com o Mustang (18 dez 2026, 22h)
+## Hero com o Mustang 1965 conversível (19 dez 2026)
+- **Carro atual do hero:** "1965 Ford Mustang Convertible" (https://skfb.ly/6TM9O) por Kristian LaGrange, CC BY 4.0. O crédito está no rodapé.
+- **Formato:** OBJ com texturas PBR, ~112 mil triângulos. A bancada de render é `tools/car-lab2.html`, com `tools/models/mustang2/`, fora do git.
+- **Alterações:**
+  - a pintura azul virou preta com fundo esmeralda, na textura de cor;
+  - a placa da Califórnia foi apagada, no atlas "2_";
+  - o cavalo da grade e as letras do capô e da traseira foram removidos da malha;
+  - as normais foram suavizadas (dobra de 60°).
+- O filme anterior (vecarz, 1969) fica no histórico do git, para quando os carros forem alternados.
+
+## Hero com o Mustang (18 dez 2026, 22h) — substituído
 - **Filme do hero (`assets/video/`):** 4 travellings de 5 s (Grip, Lines, Light, Profile), renderizados quadro a quadro no estúdio Three.js (`tools/car-lab.html` + `tools/film.py`) e codificados em WebM (VP9) e MP4 (H.264), em 1440 e 960 px. O HUD acompanha o vídeo.
 - **Carro:** "Ford Mustang John Bowe 1969 | www.vecarz.com" (https://skfb.ly/pxVwR) por vecarz, CC BY 4.0. O crédito fica no rodapé do site, com a indicação das alterações.
 - **Alterações feitas no modelo (no render, sem editar o arquivo):**
