@@ -125,6 +125,7 @@
     el.classList.add('reveal');
     ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'transform' }); } });
   });
+  $$('.work__more').forEach(function (d) { d.addEventListener('toggle', function () { ST.refresh(); }); });
   steps.forEach(function (s, i) { ST.create({ trigger: s, start: 'top 75%', once: true, onEnter: function () { setTimeout(function () { s.classList.add('is-lit'); }, i * 160); } }); });
   $$('.sec__head .rule, .about__copy .rule').forEach(function (r) {
     gsap.fromTo(r, { width: 0 }, { width: 120, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } });
