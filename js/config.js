@@ -9,7 +9,7 @@ window.Z2_CONFIG = {
   phone: '+1 (825) 747-5877',     // confirmed 20 Dec 2026 (same as WhatsApp)
   whatsapp: 'https://wa.me/18257475877?text=Hi%20Bakhtyar%2C%20I%20found%20Z2%20Auto%20online.', // confirmed 20 Dec 2026
   address: null,                   // not shown: shop may move (Bakhtyar, 20 Dec 2026). City only.
-  hours: null,                     // [TO CONFIRM]
+  hours: 'Monday to Saturday: 9:00 AM – 5:00 PM. Sunday: Closed.', // confirmed 20 Dec 2026
   instagram: null,                 // personal profile: not linked (Kim, 18 Dec 2026)
   tiktok: 'https://www.tiktok.com/@bestusecar',     // confirmed by Kim, 18 Dec 2026
 };
