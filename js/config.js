@@ -8,7 +8,7 @@ window.Z2_CONFIG = {
   email: null,                     // [TO CONFIRM] Z2auto@hotmail.com came from the form; public? not shown until confirmed
   phone: null,                     // [TO CONFIRM]
   whatsapp: null,                  // [TO CONFIRM] no WhatsApp button until there is a number
-  address: null,                   // [TO CONFIRM] exact address, area only, or after booking
+  address: null,                   // not shown: shop may move (Bakhtyar, 20 Dec 2026). City only.
   hours: null,                     // [TO CONFIRM]
   instagram: null,                 // personal profile: not linked (Kim, 18 Dec 2026)
   tiktok: 'https://www.tiktok.com/@bestusecar',     // confirmed by Kim, 18 Dec 2026
