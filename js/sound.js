@@ -24,6 +24,15 @@
         env(g, t + i * .12, .006, .45, .35); o.connect(g); g.connect(out); o.start(t + i * .12); o.stop(t + i * .12 + .45);
       });
     },
+    shift: function (t) { // a gear going in: low thunk plus a short metallic click
+      var s = ctx.createBufferSource(); s.buffer = noise(.12);
+      var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420;
+      var g = ctx.createGain(); env(g, t, .003, 1.2, .11); s.connect(f); f.connect(g); g.connect(out); s.start(t);
+      var o = ctx.createOscillator(), g2 = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(60, t + .12);
+      env(g2, t, .002, .7, .12); o.connect(g2); g2.connect(out); o.start(t); o.stop(t + .16);
+      var c = ctx.createBufferSource(); c.buffer = noise(.025); var cf = ctx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 3200; cf.Q.value = 4;
+      var g3 = ctx.createGain(); env(g3, t + .015, .001, .5, .03); c.connect(cf); cf.connect(g3); g3.connect(out); c.start(t + .015);
+    },
     tick: function (t) { var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 1900; env(g, t, .002, .18, .025); o.connect(g); g.connect(out); o.start(t); o.stop(t + .05); }
   };
   window.Z2Sound = {

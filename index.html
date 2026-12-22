@@ -261,103 +261,106 @@
     </div>
   </section>
 
-  <!-- 6.7 PROOF: real repair photos from Bakhtyar (20 Dec 2026), cropped from his posts, plate blurred. No reviews or testimonials. -->
-  <section class="sec sec--a" id="proof" aria-labelledby="proof-title">
+  <!-- 6.7 PROOF: real repair photos from Bakhtyar (individual originals, 22 Dec 2026). Before shots partly from auction listings: UI arrows removed. No reviews or testimonials. -->
+  <section class="sec shift-sec" id="proof" aria-labelledby="proof-title">
+    <span class="divider" aria-hidden="true"></span>
     <div class="wrap">
-      <header class="sec__head"><h2 id="proof-title">Recent collision work.</h2><p class="sec__intro">Real cars from the shop, before and after.</p></header>
+      <header class="sec__head"><h2 id="proof-title">Shift from damage to done.</h2><p class="sec__intro">Real cars from the shop. Move the shifter and see the finished repair.</p></header>
+      <div class="shift" data-shift>
+        <figure class="shift__view">
+          <div class="shift__frame">
+            <img class="shift__img shift__img--before" src="assets/img/shift/toyota-sienna-before-1200.webp" srcset="assets/img/shift/toyota-sienna-before-800.webp 800w, assets/img/shift/toyota-sienna-before-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 62vw" width="1200" height="800" alt="Toyota Sienna before the repair" decoding="async">
+            <img class="shift__img shift__img--after" src="assets/img/shift/toyota-sienna-after-1200.webp" srcset="assets/img/shift/toyota-sienna-after-800.webp 800w, assets/img/shift/toyota-sienna-after-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 62vw" width="1200" height="800" alt="Toyota Sienna after the repair" decoding="async">
+            <span class="shift__edge" aria-hidden="true"></span>
+            <span class="shift__state" aria-hidden="true"><b class="shift__state-before">Before</b><b class="shift__state-after">After</b></span>
+          </div>
+          <figcaption class="shift__cap"><span class="shift__count">01 / 07</span><strong class="shift__model">Toyota Sienna</strong><span class="shift__what">Front-end collision</span><button class="shift__next" type="button">Next car<span class="arrow" aria-hidden="true"></span></button></figcaption>
+        </figure>
+        <div class="shift__gear">
+          <div class="shift__stick">
+            <canvas class="shift__canvas" aria-hidden="true"></canvas>
+            <label class="shift__label" for="shift-range">Before or after the repair</label>
+            <input class="shift__range" id="shift-range" type="range" min="0" max="100" step="1" value="0" aria-valuetext="Before the repair">
+          </div>
+          <div class="shift__gate" role="group" aria-label="Shift">
+            <button class="shift__pos" type="button" data-to="0" aria-pressed="true"><i aria-hidden="true"></i>Damaged</button>
+            <button class="shift__pos" type="button" data-to="1" aria-pressed="false"><i aria-hidden="true"></i>Repaired</button>
+          </div>
+          <p class="shift__hint" aria-hidden="true">Drag the shifter</p>
+        </div>
+      </div>
+      <div class="shift__cars" role="group" aria-label="Choose a car">
+        <button class="shift__car" type="button" data-key="toyota-sienna" data-model="Toyota Sienna" data-what="Front-end collision" aria-pressed="true"><span>01</span>Toyota Sienna</button>
+        <button class="shift__car" type="button" data-key="honda-civic-grey" data-model="Honda Civic" data-what="Front-end collision" aria-pressed="false"><span>02</span>Honda Civic</button>
+        <button class="shift__car" type="button" data-key="subaru-wrx" data-model="Subaru WRX" data-what="Front-end collision" aria-pressed="false"><span>03</span>Subaru WRX</button>
+        <button class="shift__car" type="button" data-key="toyota-corolla-white" data-model="Toyota Corolla" data-what="Side impact" aria-pressed="false"><span>04</span>Toyota Corolla</button>
+        <button class="shift__car" type="button" data-key="honda-civic-black" data-model="Honda Civic" data-what="Side impact" aria-pressed="false"><span>05</span>Honda Civic</button>
+        <button class="shift__car" type="button" data-key="toyota-corolla-silver" data-model="Toyota Corolla" data-what="Rear structure" aria-pressed="false"><span>06</span>Toyota Corolla</button>
+        <button class="shift__car" type="button" data-key="mazda3" data-model="Mazda3" data-what="Rear structure" aria-pressed="false"><span>07</span>Mazda3</button>
+      </div>
+
+      <h3 class="work__title">Inside the booth.</h3>
       <div class="work">
           <figure class="job">
             <div class="job__row">
-              <div class="job__shot" style="flex:1.145"><img src="assets/img/work/honda-civic-grey-before.webp" width="726" height="634" loading="lazy" decoding="async" alt="Honda Civic, before repair"><span class="job__tag">Before</span></div>
-              <div class="job__shot" style="flex:1.145"><img src="assets/img/work/honda-civic-grey-after.webp" width="726" height="634" loading="lazy" decoding="async" alt="Honda Civic, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Honda Civic</strong> <span>Front-end collision</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:0.988"><img src="assets/img/work/mazda-cx3-before.webp" width="728" height="737" loading="lazy" decoding="async" alt="Mazda CX-3, before repair"><span class="job__tag">Before</span></div>
-              <div class="job__shot" style="flex:0.988"><img src="assets/img/work/mazda-cx3-after.webp" width="728" height="737" loading="lazy" decoding="async" alt="Mazda CX-3, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Mazda CX-3</strong> <span>Rear collision</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:1.237"><img src="assets/img/work/toyota-corolla-white-before.webp" width="784" height="634" loading="lazy" decoding="async" alt="Toyota Corolla, before repair"><span class="job__tag">Before</span></div>
-              <div class="job__shot" style="flex:2.345"><img src="assets/img/work/toyota-corolla-white-after-front.webp" width="666" height="284" loading="lazy" decoding="async" alt="Toyota Corolla, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Toyota Corolla</strong> <span>Side impact</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:1.145"><img src="assets/img/work/toyota-sienna-before.webp" width="726" height="634" loading="lazy" decoding="async" alt="Toyota Sienna, before repair"><span class="job__tag">Before</span></div>
-              <div class="job__shot" style="flex:1.145"><img src="assets/img/work/toyota-sienna-after.webp" width="726" height="634" loading="lazy" decoding="async" alt="Toyota Sienna, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Toyota Sienna</strong> <span>Front-end collision</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:1.121"><img src="assets/img/work/toyota-rav4-metal.webp" width="566" height="505" loading="lazy" decoding="async" alt="Toyota RAV4, metal repair"><span class="job__tag">Metal repair</span></div>
-              <div class="job__shot" style="flex:1.125"><img src="assets/img/work/toyota-rav4-filler.webp" width="568" height="505" loading="lazy" decoding="async" alt="Toyota RAV4, body filler"><span class="job__tag">Body filler</span></div>
+              <div class="job__shot" style="flex:0.750"><img src="assets/img/work/toyota-rav4-metal.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Toyota RAV4: metal repair"><span class="job__tag">Metal repair</span></div>
+              <div class="job__shot" style="flex:0.750"><img src="assets/img/work/toyota-rav4-filler.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Toyota RAV4: body filler"><span class="job__tag">Body filler</span></div>
             </div>
             <div class="job__row">
-              <div class="job__shot" style="flex:1.146"><img src="assets/img/work/toyota-rav4-primer.webp" width="566" height="494" loading="lazy" decoding="async" alt="Toyota RAV4, primer"><span class="job__tag">Primer</span></div>
-              <div class="job__shot" style="flex:1.150"><img src="assets/img/work/toyota-rav4-paint.webp" width="568" height="494" loading="lazy" decoding="async" alt="Toyota RAV4, after repair"><span class="job__tag job__tag--after">After paint</span></div>
+              <div class="job__shot" style="flex:0.750"><img src="assets/img/work/toyota-rav4-primer.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Toyota RAV4: primer"><span class="job__tag">Primer</span></div>
+              <div class="job__shot" style="flex:0.750"><img src="assets/img/work/toyota-rav4-paint.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Toyota RAV4: after paint"><span class="job__tag job__tag--after">After paint</span></div>
             </div>
             <figcaption><strong>Toyota RAV4</strong> <span>Quarter panel, step by step</span></figcaption>
           </figure>
           <figure class="job">
             <div class="job__row">
-              <div class="job__shot" style="flex:2.598"><img src="assets/img/work/subaru-wrx-before.webp" width="982" height="378" loading="lazy" decoding="async" alt="Subaru WRX, before repair"><span class="job__tag">Before</span></div>
+              <div class="job__shot" style="flex:1.333"><img src="assets/img/work/honda-civic-hatch-bodywork.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Honda Civic: bodywork"><span class="job__tag">Bodywork</span></div>
             </div>
             <div class="job__row">
-              <div class="job__shot" style="flex:2.598"><img src="assets/img/work/subaru-wrx-after.webp" width="982" height="378" loading="lazy" decoding="async" alt="Subaru WRX, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Subaru WRX</strong> <span>Front-end collision</span></figcaption>
-          </figure>
-      </div>
-      <details class="work__more">
-        <summary class="btn btn--ghost">Show more work <span aria-hidden="true">(+5)</span></summary>
-        <div class="work">
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:1.973"><img src="assets/img/work/honda-civic-white-metal.webp" width="720" height="365" loading="lazy" decoding="async" alt="Honda Civic, metal repair"><span class="job__tag">Metal repair</span></div>
-              <div class="job__shot" style="flex:2.060"><img src="assets/img/work/honda-civic-white-prep.webp" width="752" height="365" loading="lazy" decoding="async" alt="Honda Civic, preparation"><span class="job__tag">Preparation</span></div>
-            </div>
-            <div class="job__row">
-              <div class="job__shot" style="flex:4.202"><img src="assets/img/work/honda-civic-white-after.webp" width="1000" height="238" loading="lazy" decoding="async" alt="Honda Civic, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Honda Civic</strong> <span>Rear quarter panel</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:1.097"><img src="assets/img/work/toyota-corolla-silver-during.webp" width="710" height="647" loading="lazy" decoding="async" alt="Toyota Corolla, during repair"><span class="job__tag">During repair</span></div>
-              <div class="job__shot" style="flex:1.128"><img src="assets/img/work/toyota-corolla-silver-after.webp" width="724" height="642" loading="lazy" decoding="async" alt="Toyota Corolla, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Toyota Corolla</strong> <span>Rear structure</span></figcaption>
-          </figure>
-          <figure class="job">
-            <div class="job__row">
-              <div class="job__shot" style="flex:3.937"><img src="assets/img/work/honda-civic-black-bodywork.webp" width="1000" height="254" loading="lazy" decoding="async" alt="Honda Civic, bodywork"><span class="job__tag">Bodywork</span></div>
-            </div>
-            <div class="job__row">
-              <div class="job__shot" style="flex:2.134"><img src="assets/img/work/honda-civic-black-prep.webp" width="732" height="343" loading="lazy" decoding="async" alt="Honda Civic, preparation"><span class="job__tag">Preparation</span></div>
-              <div class="job__shot" style="flex:2.134"><img src="assets/img/work/honda-civic-black-paint.webp" width="732" height="343" loading="lazy" decoding="async" alt="Honda Civic, after repair"><span class="job__tag job__tag--after">After paint</span></div>
+              <div class="job__shot" style="flex:1.333"><img src="assets/img/work/honda-civic-hatch-prep.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Honda Civic: preparation"><span class="job__tag">Preparation</span></div>
+              <div class="job__shot" style="flex:1.779"><img src="assets/img/work/honda-civic-hatch-paint.webp" width="1000" height="562" loading="lazy" decoding="async" alt="Honda Civic: after paint"><span class="job__tag job__tag--after">After paint</span></div>
             </div>
             <figcaption><strong>Honda Civic</strong> <span>Side structure and paint</span></figcaption>
           </figure>
           <figure class="job">
             <div class="job__row">
-              <div class="job__shot" style="flex:2.598"><img src="assets/img/work/mazda3-during.webp" width="982" height="378" loading="lazy" decoding="async" alt="Mazda3, during repair"><span class="job__tag">During repair</span></div>
+              <div class="job__shot" style="flex:1.333"><img src="assets/img/work/honda-civic-white-metal.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Honda Civic: metal repair"><span class="job__tag">Metal repair</span></div>
+              <div class="job__shot" style="flex:1.328"><img src="assets/img/work/honda-civic-white-after.webp" width="1000" height="753" loading="lazy" decoding="async" alt="Honda Civic: after"><span class="job__tag job__tag--after">After</span></div>
             </div>
-            <div class="job__row">
-              <div class="job__shot" style="flex:2.598"><img src="assets/img/work/mazda3-after.webp" width="982" height="378" loading="lazy" decoding="async" alt="Mazda3, after repair"><span class="job__tag job__tag--after">After</span></div>
-            </div>
-            <figcaption><strong>Mazda3</strong> <span>Rear structure</span></figcaption>
+            <figcaption><strong>Honda Civic</strong> <span>Rear quarter panel</span></figcaption>
           </figure>
           <figure class="job">
             <div class="job__row">
-              <div class="job__shot" style="flex:1.440"><img src="assets/img/work/honda-civic-silver-before.webp" width="726" height="504" loading="lazy" decoding="async" alt="Honda Civic, before repair"><span class="job__tag">Before</span></div>
-              <div class="job__shot" style="flex:1.440"><img src="assets/img/work/honda-civic-silver-after.webp" width="726" height="504" loading="lazy" decoding="async" alt="Honda Civic, after repair"><span class="job__tag job__tag--after">After</span></div>
+              <div class="job__shot" style="flex:0.750"><img src="assets/img/work/door-primer.webp" width="760" height="1013" loading="lazy" decoding="async" alt="Door: primer"><span class="job__tag">Primer</span></div>
+              <div class="job__shot" style="flex:1.333"><img src="assets/img/work/door-paint.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Door: after paint"><span class="job__tag job__tag--after">After paint</span></div>
+            </div>
+            <figcaption><strong>Door</strong> <span>Primer to final paint</span></figcaption>
+          </figure>
+      </div>
+      <details class="work__more">
+        <summary class="btn btn--ghost">Show more work <span aria-hidden="true">(+3)</span></summary>
+        <div class="work">
+          <figure class="job">
+            <div class="job__row">
+              <div class="job__shot" style="flex:0.988"><img src="assets/img/work/mazda-cx3-before.webp" width="728" height="737" loading="lazy" decoding="async" alt="Mazda CX-3: before"><span class="job__tag">Before</span></div>
+              <div class="job__shot" style="flex:0.988"><img src="assets/img/work/mazda-cx3-after.webp" width="728" height="737" loading="lazy" decoding="async" alt="Mazda CX-3: after"><span class="job__tag job__tag--after">After</span></div>
+            </div>
+            <figcaption><strong>Mazda CX-3</strong> <span>Rear collision</span></figcaption>
+          </figure>
+          <figure class="job">
+            <div class="job__row">
+              <div class="job__shot" style="flex:1.381"><img src="assets/img/work/booth-red.webp" width="1000" height="724" loading="lazy" decoding="async" alt="In the booth: fresh paint"><span class="job__tag job__tag--after">Fresh paint</span></div>
+              <div class="job__shot" style="flex:0.909"><img src="assets/img/work/booth-blue.webp" width="760" height="836" loading="lazy" decoding="async" alt="In the booth: fresh paint"><span class="job__tag job__tag--after">Fresh paint</span></div>
+            </div>
+            <div class="job__row">
+              <div class="job__shot" style="flex:1.333"><img src="assets/img/work/booth-primer.webp" width="1000" height="750" loading="lazy" decoding="async" alt="In the booth: primer"><span class="job__tag">Primer</span></div>
+            </div>
+            <figcaption><strong>In the booth</strong> <span>Primer and fresh paint</span></figcaption>
+          </figure>
+          <figure class="job">
+            <div class="job__row">
+              <div class="job__shot" style="flex:1.440"><img src="assets/img/work/honda-civic-silver-before.webp" width="726" height="504" loading="lazy" decoding="async" alt="Honda Civic: before"><span class="job__tag">Before</span></div>
+              <div class="job__shot" style="flex:1.440"><img src="assets/img/work/honda-civic-silver-after.webp" width="726" height="504" loading="lazy" decoding="async" alt="Honda Civic: after"><span class="job__tag job__tag--after">After</span></div>
             </div>
             <figcaption><strong>Honda Civic</strong> <span>Side damage</span></figcaption>
           </figure>
@@ -498,5 +501,6 @@
 <script src="js/sound.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="module" src="js/studio/hero.js"></script>
+<script type="module" src="js/studio/shifter.js"></script>
 </body>
 </html>
