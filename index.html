@@ -85,31 +85,45 @@
     </div>
   </section>
 
-  <!-- OUR WORK: real repairs from Bakhtyar (individual photos, 22 Dec 2026). Some "before" shots come from auction listings; interface arrows removed. No reviews or testimonials. -->
+  <!-- OUR WORK ("under the hood"): real repairs from Bakhtyar (individual photos, 22 Dec 2026). Some "before" shots come from auction listings; interface arrows removed. No reviews or testimonials. -->
   <section class="sec work-sec" id="work" aria-labelledby="work-title">
     <span class="divider" aria-hidden="true"></span>
     <div class="wrap">
-      <header class="sec__head shift__head"><h2 id="work-title">Shift from damage to done.</h2><p class="sec__intro">Real cars from the shop. Tap <b class="k k--r">R</b> to see the repair and <b class="k">N</b> for the next car.</p></header>
-      <div class="shift" data-shift data-gear="D">
-        <script type="application/json" class="shift__data">[{"key": "toyota-sienna", "model": "Toyota Sienna", "what": "Front-end collision"}, {"key": "honda-civic-grey", "model": "Honda Civic", "what": "Front-end collision"}, {"key": "subaru-wrx", "model": "Subaru WRX", "what": "Front-end collision"}, {"key": "toyota-corolla-white", "model": "Toyota Corolla", "what": "Side impact"}, {"key": "honda-civic-black", "model": "Honda Civic", "what": "Side impact"}, {"key": "toyota-corolla-silver", "model": "Toyota Corolla", "what": "Rear structure"}, {"key": "mazda3", "model": "Mazda3", "what": "Rear structure"}]</script>
-        <figure class="shift__view">
-          <div class="shift__frame">
-            <img class="shift__img shift__img--before" src="assets/img/shift/toyota-sienna-before-1200.webp" srcset="assets/img/shift/toyota-sienna-before-800.webp 800w, assets/img/shift/toyota-sienna-before-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 64vw" width="1200" height="800" alt="Toyota Sienna before the repair" decoding="async">
-            <img class="shift__img shift__img--after" src="assets/img/shift/toyota-sienna-after-1200.webp" srcset="assets/img/shift/toyota-sienna-after-800.webp 800w, assets/img/shift/toyota-sienna-after-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 64vw" width="1200" height="800" alt="Toyota Sienna after the repair" decoding="async">
-            <span class="shift__edge" aria-hidden="true"></span>
-            <span class="shift__state" aria-hidden="true"><b class="shift__state-d"><i>D</i>Damaged</b><b class="shift__state-r"><i>R</i>Repaired</b></span>
-            <span class="shift__tag" aria-hidden="true"><strong class="shift__model">Toyota Sienna</strong><span class="shift__what">Front-end collision</span></span>
-            <span class="shift__count" aria-hidden="true"><b class="shift__n">1</b> / 7</span>
-          </div>
-          <figcaption class="vh shift__live" aria-live="polite">Toyota Sienna, front-end collision. Before the repair.</figcaption>
-        </figure>
-        <div class="gate" role="group" aria-label="Gear selector">
-          <canvas class="gate__canvas" aria-hidden="true"></canvas>
-          <span class="gate__marker" aria-hidden="true"></span>
-          <a class="gate__pos" data-gear="P" href="https://wa.me/18257475877?text=Hi%20Bakhtyar%2C%20I%20found%20Z2%20Auto%20online." rel="noopener" target="_blank" data-link="whatsapp" aria-label="P, park it at Z2: message Bakhtyar on WhatsApp"><b>P</b><span>Park it at Z2</span></a>
-          <button class="gate__pos" type="button" data-gear="R" aria-pressed="false" aria-label="R, repaired: show the car after the repair"><b>R</b><span>Repaired</span></button>
-          <button class="gate__pos" type="button" data-gear="N" aria-label="N, next car"><b>N</b><span>Next car</span></button>
-          <button class="gate__pos" type="button" data-gear="D" aria-pressed="true" aria-label="D, damaged: show the car before the repair"><b>D</b><span>Damaged</span></button>
+      <div class="hood" data-hood>
+        <script type="application/json" class="hood__data">[{"key": "toyota-sienna", "model": "Toyota Sienna", "what": "Front-end collision"}, {"key": "honda-civic-grey", "model": "Honda Civic", "what": "Front-end collision"}, {"key": "subaru-wrx", "model": "Subaru WRX", "what": "Front-end collision"}, {"key": "toyota-corolla-white", "model": "Toyota Corolla", "what": "Side impact"}, {"key": "honda-civic-black", "model": "Honda Civic", "what": "Side impact"}, {"key": "toyota-corolla-silver", "model": "Toyota Corolla", "what": "Rear structure"}, {"key": "mazda3", "model": "Mazda3", "what": "Rear structure"}]</script>
+        <header class="hood__head">
+          <h2 id="work-title">Wanna see how it works under the hood?</h2>
+          <p class="hood__how"><span class="hood__lead">Real repairs from the shop. Shift through them:</span> <span class="hood__chips"><span class="how"><b class="k k--d">D</b> damage</span><span class="how__arrow" aria-hidden="true"></span><span class="how"><b class="k k--r">R</b> repair</span><span class="how__arrow" aria-hidden="true"></span><span class="how"><b class="k">N</b> next car</span></span></p>
+        </header>
+        <div class="hood__home">
+          <figure class="shift__view" data-gear="D">
+            <div class="shift__frame">
+              <img class="shift__img shift__img--before" src="assets/img/shift/toyota-sienna-before-1200.webp" srcset="assets/img/shift/toyota-sienna-before-800.webp 800w, assets/img/shift/toyota-sienna-before-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 70vw" width="1200" height="800" alt="Toyota Sienna before the repair" decoding="async">
+              <img class="shift__img shift__img--after" src="assets/img/shift/toyota-sienna-after-1200.webp" srcset="assets/img/shift/toyota-sienna-after-800.webp 800w, assets/img/shift/toyota-sienna-after-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 70vw" width="1200" height="800" alt="Toyota Sienna after the repair" decoding="async">
+              <span class="shift__edge" aria-hidden="true"></span>
+              <span class="shift__state" aria-hidden="true"><b class="shift__state-d"><i>D</i>Damaged</b><b class="shift__state-r"><i>R</i>Repaired</b></span>
+              <span class="shift__tag" aria-hidden="true"><strong class="shift__model">Toyota Sienna</strong><span class="shift__what">Front-end collision</span></span>
+              <span class="shift__count" aria-hidden="true"><b class="shift__n">1</b> / 7</span>
+              <div class="shift__end" hidden>
+                <p class="shift__end-title">That’s the work.<br>Your car next?</p>
+                <div class="shift__end-ctas">
+                  <a class="btn btn--red" href="https://wa.me/18257475877?text=Hi%20Bakhtyar%2C%20I%20found%20Z2%20Auto%20online." rel="noopener" target="_blank" data-link="whatsapp">Park it at Z2<span class="arrow" aria-hidden="true"></span></a>
+                  <button class="btn btn--ghost shift__again" type="button">Start over</button>
+                </div>
+              </div>
+            </div>
+            <figcaption class="vh shift__live" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+        <div class="hood__actions">
+          <button class="btn btn--red hood__open" type="button" aria-haspopup="dialog"><svg class="ico-gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><path d="M5 7v10M12 7v10M19 7v5H5"/></g></svg>Change gears</button>
+          <button class="btn btn--ghost hood__auto" type="button">Watch on automatic</button>
+        </div>
+        <div class="hood__autobar" hidden>
+          <span class="hood__mode"><i aria-hidden="true"></i>On automatic</span>
+          <button class="btn btn--ghost btn--sm hood__pause" type="button" aria-pressed="false">Pause</button>
+          <button class="btn btn--ghost btn--sm hood__skip" type="button">Skip</button>
+          <button class="btn btn--red btn--sm hood__open" type="button" aria-haspopup="dialog"><svg class="ico-gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><path d="M5 7v10M12 7v10M19 7v5H5"/></g></svg>Change gears</button>
         </div>
       </div>
 
@@ -393,6 +407,35 @@
   <p class="wrap foot__note foot__credit">Hero car reference: “<a href="https://skfb.ly/6TM9O" rel="noopener">1965 Ford Mustang Convertible</a>” by Kristian LaGrange, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener license">Creative Commons Attribution 4.0</a>. Repainted, with plates and emblems removed, and rendered by Femik. The car is a visual reference only; Z2 Auto is not affiliated with Ford.</p>
 </footer>
 
+<!-- Cockpit: the full-screen gear shifter for "Our work". Opened by "Change gears". -->
+<div class="cockpit" role="dialog" aria-modal="true" aria-labelledby="cockpit-mode" hidden>
+  <div class="cockpit__bar">
+    <span class="cockpit__mode" id="cockpit-mode"><i aria-hidden="true"></i><span class="cockpit__mode-txt">You’re on manual</span></span>
+    <span class="cockpit__car">Car <b class="cockpit__n">1</b> of 7</span>
+    <button class="cockpit__close" type="button" aria-label="Close the gear shifter"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="cockpit__stage">
+    <div class="cockpit__view"></div>
+    <div class="cockpit__panel">
+      <div class="stick">
+        <canvas class="stick__canvas" aria-hidden="true"></canvas>
+        <span class="stick__fallback" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="gearbar" role="group" aria-label="Gears">
+        <button class="gearbar__g" type="button" data-gear="D" aria-pressed="true"><b>D</b><span>Damaged</span></button>
+        <button class="gearbar__g" type="button" data-gear="R" aria-pressed="false"><b>R</b><span>Repaired</span></button>
+        <button class="gearbar__g" type="button" data-gear="N"><b>N</b><span>Next car</span></button>
+      </div>
+      <p class="cockpit__hint">Tap the shifter to change gear.</p>
+      <div class="cockpit__controls">
+        <button class="btn btn--ghost btn--sm ck-auto" type="button">Switch to automatic</button>
+        <button class="btn btn--ghost btn--sm ck-pause" type="button" aria-pressed="false" hidden>Pause</button>
+        <button class="btn btn--ghost btn--sm ck-skip" type="button" hidden>Skip</button>
+        <button class="btn btn--ghost btn--sm ck-manual" type="button" hidden>Back to manual</button>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- Mobile action bar: WhatsApp + call (number confirmed 20 Dec 2026) -->
 <nav class="dock" aria-label="Quick actions">
   <a class="btn btn--red" href="https://wa.me/18257475877?text=Hi%20Bakhtyar%2C%20I%20found%20Z2%20Auto%20online." rel="noopener" target="_blank" data-link="whatsapp">WhatsApp</a>
@@ -405,6 +448,6 @@
 <script src="js/sound.js" defer></script>
 <script src="js/main.js" defer></script>
 <script type="module" src="js/studio/hero.js"></script>
-<script type="module" src="js/studio/shifter.js"></script>
+<script type="module" src="js/studio/hood.js"></script>
 </body>
 </html>

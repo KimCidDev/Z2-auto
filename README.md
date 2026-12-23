@@ -168,9 +168,10 @@ Precisa de servidor (módulos ES), não abre via `file://`. Publicação: GitHub
 - **Peso:** ~1,5 MB sem compressão na primeira carga (Three.js ~690 KB, comprimido pelo Pages). O pôster aparece antes do 3D. O canvas pausa fora da tela, com DPR ≤ 1,75 (≤ 1,25 e sem bloom no celular).
 - **Limitação:** o teste de performance foi feito com GPU por software. Conferir num celular real antes da reunião.
 
-## Our work — seletor P-R-N-D (23 dez 2026)
-- Logo depois do hero. Fotos individuais do Bakhtyar (7 carros em `assets/img/shift/`, 3:2, 800/1200 px).
-- Tocar nas letras: **D** carro batido, **R** reparado ("R reverses the damage"), **N** próximo carro, **P** "Park it at Z2" (abre o WhatsApp). Tocar na foto alterna D/R; deslizar troca de carro.
-- `js/studio/shifter.js`: o 3D (Three.js) é encaixado nas letras HTML por raycast, então o pomo sempre fica ao lado da letra. Sem WebGL, um marcador em CSS faz o papel da alavanca.
-- No celular, foto (4:3) e seletor (136 px, horizontal) cabem numa tela só.
+## Our work — "under the hood" com câmbio (23 dez 2026)
+- Seção logo depois do hero: título "Wanna see how it works under the hood?", a regra D damage → R repair → N next car, o primeiro carro batido e dois botões: **Change gears** e **Watch on automatic**.
+- **Change gears** abre a tela cheia ("You're on manual"): foto em cima, câmbio 3D lateral embaixo (console, coifa de couro, haste cromada, pomo Z2) com D — R — N. Cada toque no câmbio (ou na foto) sobe uma marcha; as letras também funcionam. Em turnos: a alavanca engata, depois a foto responde. N troca de carro com um deslize; a alavanca volta sozinha para D. Depois do 7º carro, cartão "That's the work. Your car next?" com "Park it at Z2" (WhatsApp) e "Start over". Esc, o X e o voltar do celular fecham.
+- **Automático** (na seção ou na tela cheia): 0,8 s batido, 1,4 s reparado, próximo carro. Pause, Skip e Back to manual. Pausa quando sai da tela; não aparece para quem pediu menos movimento.
+- Todas as fotos dos 7 carros são baixadas quando a seção se aproxima, então o N troca na hora.
+- Código: `js/studio/hood.js`. Sem WebGL, um trilho em CSS faz o papel da alavanca.
 - Serviços viraram uma lista compacta com os 7 serviços confirmados pelo Bakhtyar; os módulos futuros e as prévias conceituais saíram do site.
