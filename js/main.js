@@ -38,7 +38,7 @@
         links.forEach(function (a) { a.getAttribute('href') === '#' + en.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['services', 'process', 'used-cars', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['work', 'services', 'process', 'used-cars', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   /* service details (disclosure) */
@@ -121,7 +121,7 @@
   var steps = $$('.track li');
   if (!gsap || !ST || reduce) { steps.forEach(function (s) { s.classList.add('is-lit'); }); return; }
   gsap.registerPlugin(ST);
-  $$('.sec__head, .card, .tile, .track li, .slot, .modules li, .about__frame, .about__copy, .quote__form, .faq__list, .final .wrap > *').forEach(function (el) {
+  $$('.sec__head, .svc__item, .tile, .track li, .job, .about__frame, .about__copy, .quote__form, .faq__list, .final .wrap > *').forEach(function (el) {
     el.classList.add('reveal');
     ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'transform' }); } });
   });

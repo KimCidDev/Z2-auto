@@ -167,3 +167,10 @@ Precisa de servidor (módulos ES), não abre via `file://`. Publicação: GitHub
 - **Links:** 27 no site e 28 no guia, nenhum quebrado.
 - **Peso:** ~1,5 MB sem compressão na primeira carga (Three.js ~690 KB, comprimido pelo Pages). O pôster aparece antes do 3D. O canvas pausa fora da tela, com DPR ≤ 1,75 (≤ 1,25 e sem bloom no celular).
 - **Limitação:** o teste de performance foi feito com GPU por software. Conferir num celular real antes da reunião.
+
+## Our work — seletor P-R-N-D (23 dez 2026)
+- Logo depois do hero. Fotos individuais do Bakhtyar (7 carros em `assets/img/shift/`, 3:2, 800/1200 px).
+- Tocar nas letras: **D** carro batido, **R** reparado ("R reverses the damage"), **N** próximo carro, **P** "Park it at Z2" (abre o WhatsApp). Tocar na foto alterna D/R; deslizar troca de carro.
+- `js/studio/shifter.js`: o 3D (Three.js) é encaixado nas letras HTML por raycast, então o pomo sempre fica ao lado da letra. Sem WebGL, um marcador em CSS faz o papel da alavanca.
+- No celular, foto (4:3) e seletor (136 px, horizontal) cabem numa tela só.
+- Serviços viraram uma lista compacta com os 7 serviços confirmados pelo Bakhtyar; os módulos futuros e as prévias conceituais saíram do site.
