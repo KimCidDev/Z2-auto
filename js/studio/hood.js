@@ -75,7 +75,15 @@ function init(root) {
     })));
     cache.set(k, pr); return pr;
   }
-  const fetchAll = () => cars.forEach((_, i) => fetchCar(i));
+  // one car after another, when the browser is idle, so nothing competes with scrolling
+  let queuedAll = false;
+  function fetchAll() {
+    if (queuedAll) return; queuedAll = true;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 120));
+    let i = 0;
+    const next = () => { if (i >= cars.length) return; fetchCar(i++).then(() => idle(next, { timeout: 800 })); };
+    next();
+  }
 
   function setCar(i) {
     const c = cars[i];
@@ -219,6 +227,8 @@ function init(root) {
   function closeCockpit(fromPop) {
     if (!open) return;
     stopAuto(); open = false;
+    // back on the page the tour starts again from the first car, damaged
+    if (ended || car !== 0 || gear !== 'D') { endCard.hidden = true; ended = false; car = 0; p = 0; setCar(0); showGear('D'); reflectAuto(); if (stick) stick.snap('D'); }
     home.appendChild(view); measure(); paint();
     ck.hidden = true; document.documentElement.classList.remove('cockpit-open');
     if (pushed && !fromPop) { pushed = false; history.back(); } else pushed = false;
@@ -276,7 +286,8 @@ function init(root) {
   // start: the first car, damaged; fetch the rest when the section gets close
   paint(); showGear('D');
   say(`Car 1 of ${cars.length}: ${cars[0].model}, ${cars[0].what.toLowerCase()}. Before the repair.`);
-  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { fetchAll(); o.disconnect(); } }), { rootMargin: '600px 0px' }).observe(root);
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { fetchAll(); o.disconnect(); } }), { rootMargin: '400px 0px' }).observe(root);
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { root.classList.add('is-live'); o.disconnect(); } }), { threshold: .5 }).observe(root.querySelector('.hood__actions'));
   if (reduce) root.querySelector('.hood__auto').hidden = true;
 }
 

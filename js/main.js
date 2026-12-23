@@ -12,15 +12,21 @@
     var k = el.getAttribute('data-site'), v = cfg[k];
     if (v) { el.textContent = v; el.classList.remove('tbc'); }
   });
-  $$('[data-link]').forEach(function (a) { var v = cfg[a.getAttribute('data-link')]; if (v) a.href = v; });
+  $$('[data-link]').forEach(function (a) { var v = cfg[a.getAttribute('data-link')], h = a.getAttribute('href'); if (v && (!h || h === '#')) a.href = v; });   // keep links that already carry their own message
   if (cfg.name) document.title = document.title.replace('Z2 Auto', cfg.name);
 
   /* header */
   var top = $('.top'), dock = $('.dock'), hero = $('.hero');
-  function onScroll() {
-    var y = scrollY;
-    top.classList.toggle('is-solid', y > 40);
-    if (dock && hero) dock.classList.toggle('is-on', y > hero.offsetHeight * .6);
+  var heroH = hero ? hero.offsetHeight : 0, ticking = false, solid = null, docked = null;
+  addEventListener('resize', function () { heroH = hero ? hero.offsetHeight : 0; }, { passive: true });
+  function onScroll() {      // read once, write only when something changes, at most once per frame
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = scrollY, s = y > 40, d = y > heroH * .6;
+      if (s !== solid) { solid = s; top.classList.toggle('is-solid', s); }
+      if (dock && d !== docked) { docked = d; dock.classList.toggle('is-on', d); }
+    });
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -101,7 +107,7 @@
   });
 
   var inf = $('#interest-form');
-  inf.addEventListener('submit', function (e) {
+  if (inf) inf.addEventListener('submit', function (e) {
     e.preventDefault();
     var m = $('.form__msg', inf); m.textContent = 'This is a concept form. Online requests will be activated in the next phase.'; m.focus(); snd.play('chime');
   });
@@ -116,19 +122,23 @@
   sBtn.setAttribute('aria-label', 'Turn sound on');
   $$('.btn').forEach(function (b) { b.addEventListener('pointerenter', function () { snd.play('tick'); }); });
 
+  if ('IntersectionObserver' in window && !reduce) {
+    var dio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); }); });
+    $$('.divider').forEach(function (d) { dio.observe(d); });
+  }
   /* motion: section reveals, process lights, a light sweep on the tricolor rules */
   var gsap = window.gsap, ST = window.ScrollTrigger;
   var steps = $$('.track li');
   if (!gsap || !ST || reduce) { steps.forEach(function (s) { s.classList.add('is-lit'); }); return; }
   gsap.registerPlugin(ST);
-  $$('.sec__head, .svc__item, .tile, .track li, .job, .about__frame, .about__copy, .quote__form, .faq__list, .final .wrap > *').forEach(function (el) {
-    el.classList.add('reveal');
-    ST.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', clearProps: 'transform' }); } });
-  });
+  /* light reveals: text only, batched, transform and opacity only; pictures and forms are never hidden */
+  var rev = $$('.sec__head, .track li, .about__copy, .final .wrap > *');
+  rev.forEach(function (el) { el.classList.add('reveal'); });
+  ST.batch(rev, { start: 'top 90%', once: true, onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: .6, ease: 'power2.out', stagger: .06, force3D: true, clearProps: 'transform' }); } });
   $$('.work__more').forEach(function (d) { d.addEventListener('toggle', function () { ST.refresh(); }); });
   steps.forEach(function (s, i) { ST.create({ trigger: s, start: 'top 75%', once: true, onEnter: function () { setTimeout(function () { s.classList.add('is-lit'); }, i * 160); } }); });
   $$('.sec__head .rule, .about__copy .rule').forEach(function (r) {
-    gsap.fromTo(r, { width: 0 }, { width: 120, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } });
+    gsap.fromTo(r, { scaleX: 0, transformOrigin: '0 50%' }, { scaleX: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: r, start: 'top 90%', once: true } });
   });
   /* hero copy enters first, then the picture does the rest */
   var copy = $$('.hero__copy > *');

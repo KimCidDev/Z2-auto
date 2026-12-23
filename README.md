@@ -175,3 +175,5 @@ Precisa de servidor (módulos ES), não abre via `file://`. Publicação: GitHub
 - Todas as fotos dos 7 carros são baixadas quando a seção se aproxima, então o N troca na hora.
 - Código: `js/studio/hood.js`. Sem WebGL, um trilho em CSS faz o papel da alavanca.
 - Serviços viraram uma lista compacta com os 7 serviços confirmados pelo Bakhtyar; os módulos futuros e as prévias conceituais saíram do site.
+- Acabamento (23 dez): animações só com transform/opacity (o brilho das linhas e o realce do botão), sem desfoque de fundo no cabeçalho e na barra do celular, revelações leves só nos textos, fotos dos carros baixadas uma de cada vez no tempo ocioso. No teste de rolagem, o trabalho de layout caiu de 453 para 9 recalculos.
+- Sem foto no About até o Bakhtyar mandar uma foto dele (com permissão). FAQ só com respostas confirmadas; marcas/modelos, pneus e pagamento voltam quando ele confirmar. O formulário de interesse em usados virou um botão de WhatsApp.
