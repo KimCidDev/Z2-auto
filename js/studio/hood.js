@@ -63,14 +63,16 @@ function init(root) {
   }
 
   // ---------- pictures: every car is fetched before it is needed, so N is instant ----------
-  const cache = new Map();
+  // the Image objects stay referenced, so the browser keeps them decoded in memory and
+  // N swaps pictures without asking the network again
+  const cache = new Map(), kept = [];
   const wantW = () => (Math.min(innerWidth, 1400) * (devicePixelRatio || 1) > 900 ? 1200 : 800);
   const url = (k, side, w = wantW()) => `assets/img/shift/${k}-${side}-${w}.webp`;
   function fetchCar(i) {
     const k = cars[i].key;
     if (cache.has(k)) return cache.get(k);
     const pr = Promise.all(['before', 'after'].map((side) => new Promise((res) => {
-      const im = new Image(); im.decoding = 'async'; im.src = url(k, side);
+      const im = new Image(); im.decoding = 'async'; im.src = url(k, side); kept.push(im);
       (im.decode ? im.decode() : new Promise((r) => { im.onload = r; })).then(res, res);
     })));
     cache.set(k, pr); return pr;

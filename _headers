@@ -1,0 +1,16 @@
+# Z2 Auto: cache rules for Cloudflare (Workers static assets).
+# By default Cloudflare asks the browser to re-check every file on every visit
+# (max-age=0, must-revalidate). Pictures, video, fonts and the vendored libraries
+# rarely change, so the browser keeps them: a reload or a car change in "Our work"
+# never waits on the network. HTML, CSS and our own JS keep the default, so every
+# update shows up right away.
+# To replace one of these files, give the new file a new name.
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
