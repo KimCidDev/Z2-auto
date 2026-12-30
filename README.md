@@ -169,6 +169,9 @@ Precisa de servidor (módulos ES), não abre via `file://`. Publicação: GitHub
 - **Limitação:** o teste de performance foi feito com GPU por software. Conferir num celular real antes da reunião.
 
 ## Our work — "under the hood" com câmbio (23 dez 2026)
+- **Desde 29 dez 2026, no computador (> 900 px) o câmbio fica direto na seção**: foto à esquerda, câmbio + D R N + "Switch to automatic" à direita, mesma altura, o bloco cabe na altura da tela. Sem o passo "Change gears" e sem tela cheia. No celular continua: foto + "Change gears" (tela cheia) + "Watch on automatic".
+- O câmbio 3D é montado e os shaders compilados (`compileAsync`) em segundo plano quando a seção está a ~900 px; se a pessoa chegar antes, aparece um loading pequeno (D R N acendendo, "Loading the repairs") sobre a foto; quando fica pronto, a foto aparece e o câmbio acende.
+- Cache: `_headers` deixa fotos, vídeo, fontes e bibliotecas no navegador (a Cloudflare reconferia tudo a cada visita). Para trocar um desses arquivos, use um nome novo.
 - Seção logo depois do hero: título "Wanna see how it works under the hood?", a regra D damage → R repair → N next car, o primeiro carro batido e dois botões: **Change gears** e **Watch on automatic**.
 - **Change gears** abre a tela cheia ("You're on manual"): foto em cima, câmbio 3D lateral embaixo (console, coifa de couro, haste cromada, pomo Z2) com D — R — N. Cada toque no câmbio (ou na foto) sobe uma marcha; as letras também funcionam. Em turnos: a alavanca engata, depois a foto responde. N troca de carro com um deslize; a alavanca volta sozinha para D. Depois do 7º carro, cartão "That's the work. Your car next?" com "Park it at Z2" (WhatsApp) e "Start over". Esc, o X e o voltar do celular fecham.
 - **Automático** (na seção ou na tela cheia): 0,8 s batido, 1,4 s reparado, próximo carro. Pause, Skip e Back to manual. Pausa quando sai da tela; não aparece para quem pediu menos movimento.

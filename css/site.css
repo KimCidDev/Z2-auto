@@ -432,7 +432,34 @@ html.cockpit-open .dock { transform: translateY(110%); }
   .gearbar__g { min-height: 56px; }
   .gearbar__g b { font-size: 1.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .cockpit.is-in { animation: none; } .hood__actions .hood__open::after { animation: none !important; } .stick__fallback i { transition: none; } }
+/* ---------- on a computer: the shifter sits right in the section, next to the photo ---------- */
+.ck-load { display: none; }
+@media (min-width: 901px) {
+  .hood.is-inline .hood__home, .hood.is-inline .hood__actions, .hood.is-inline .hood__autobar { display: none; }
+  .cockpit.cockpit--inline { position: relative; inset: auto; z-index: auto; justify-self: start; width: min(100%, calc((100svh - 190px) * 1.5 + 380px + 1.5rem)); display: grid; grid-template-rows: auto auto; background: none; overscroll-behavior: auto; }
+  .cockpit--inline .cockpit__bar { padding: 0 0 .75rem; border-bottom: 0; }
+  .cockpit--inline .cockpit__close { display: none; }
+  /* the block is as wide as the screen height allows (photo 3:2 + shifter column), so photo and shifter always fit on one screen, the same height */
+  .cockpit--inline .cockpit__stage { padding: 0; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: stretch; }
+  .cockpit--inline .cockpit__view { position: relative; display: block; }
+  .cockpit--inline .cockpit__view .shift__view { width: 100%; }
+  .cockpit--inline .cockpit__panel { align-self: stretch; grid-template-rows: minmax(200px, 1fr) auto auto auto; gap: .7rem; }
+  .cockpit--inline .cockpit__panel .stick { aspect-ratio: auto; }
+  /* small loader while the shifter and the first car get ready; then the photo fades in and the shifter lights up */
+  .cockpit--inline .ck-load { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: .8rem; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .cockpit--inline.is-loading .ck-load { opacity: 1; }
+  .cockpit--inline .shift__frame > :not(.shift__end) { transition: opacity .55s var(--ease); }
+  .cockpit--inline.is-loading .shift__frame > :not(.shift__end) { opacity: 0; }
+  .cockpit--inline.is-loading .stick__fallback { display: none; }
+  .ck-load__g { display: flex; gap: 1rem; font: italic 900 2.2rem/1 var(--f); font-stretch: 80%; }
+  .ck-load__g b { color: #3b4144; animation: ckLoad 1.2s linear infinite; }
+  .ck-load__g b:nth-child(1) { --c: #ff3344; }
+  .ck-load__g b:nth-child(2) { --c: #45e39d; animation-delay: .4s; }
+  .ck-load__g b:nth-child(3) { --c: #f4f6f5; animation-delay: .8s; }
+  .ck-load__t { color: var(--muted); font-size: .9rem; }
+}
+@keyframes ckLoad { 0%, 45%, 100% { color: #3b4144; text-shadow: none; } 12%, 30% { color: var(--c); text-shadow: 0 0 14px var(--c); } }
+@media (prefers-reduced-motion: reduce) { .cockpit.is-in { animation: none; } .ck-load__g b { animation: none; } .hood__actions .hood__open::after { animation: none !important; } .stick__fallback i { transition: none; } }
 
 .about--text { display: block; max-width: 46rem; }
 .about--text .about__copy { display: grid; gap: 1rem; }

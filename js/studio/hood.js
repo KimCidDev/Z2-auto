@@ -1,8 +1,10 @@
 // Z2 Auto — "Wanna see how it works under the hood?"
 // One car at a time, in turns: D shows the damage, R the repair, N brings the next car.
-// "Change gears" opens a full-screen cockpit with a manual shifter (tap it to go up a gear);
-// "Watch on automatic" plays the cars by itself. Photos work without WebGL; the 3D shifter
-// is built the first time the cockpit opens and only renders while something moves.
+// On a computer the shifter sits right in the section, next to the photo ("inline").
+// On a phone "Change gears" opens it full screen. Either way the 3D shifter is built and its
+// shaders compiled in the background before the section arrives, so nothing stutters; if the
+// visitor gets there first, a small D R N loader holds the place. Photos work without WebGL,
+// and the shifter only renders while something moves.
 import * as THREE from 'three';
 import { createStage, COLORS } from './stage.js';
 
@@ -30,6 +32,11 @@ function init(root) {
 
   // ---------- state ----------
   let car = 0, gear = 'D', p = 0, busy = false, queued = null, open = false, auto = null, stick = null, ended = false;
+  let mode = null;   // 'inline' (computer, in the section) | 'full' (phone, full screen) | null
+  const wide = matchMedia('(min-width: 901px)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const hintManual = () => (fine.matches ? 'Click the shifter, or drag it, to change gear.' : 'Tap the shifter to change gear.');
+  const ckHome = { parent: ck.parentNode, next: ck.nextSibling };
   const SKEW = .14;
   let fw = 1, fh = 1;
   const measure = () => { const r = frame.getBoundingClientRect(); fw = r.width || 1; fh = r.height || 1; };
@@ -194,7 +201,7 @@ function init(root) {
     ckMode.textContent = inCk ? 'On automatic' : 'You’re on manual';
     btn('.ck-auto').hidden = inCk; btn('.ck-pause').hidden = !inCk; btn('.ck-skip').hidden = !inCk; btn('.ck-manual').hidden = !inCk;
     btn('.ck-pause').textContent = auto && auto.paused ? 'Play' : 'Pause';
-    ckHint.textContent = inCk ? 'Sit back: it shifts by itself. Skip to the next car any time.' : 'Tap the shifter to change gear.';
+    ckHint.textContent = inCk ? 'Sit back: it shifts by itself. Skip to the next car any time.' : hintManual();
   }
   root.querySelector('.hood__auto').addEventListener('click', () => { fetchAll(); startAuto('inline'); });
   btn('.hood__pause', autobar).addEventListener('click', () => pauseAuto(!auto.paused));
@@ -203,16 +210,72 @@ function init(root) {
   btn('.ck-pause').addEventListener('click', () => pauseAuto(!auto.paused));
   btn('.ck-skip').addEventListener('click', skip);
   btn('.ck-manual').addEventListener('click', () => { stopAuto(); btn('.ck-auto').focus({ preventScroll: true }); });
-  // inline automatic waits while the section is off screen
+  // automatic on the page waits while the section is off screen
   new IntersectionObserver((es) => es.forEach((e) => {
-    if (auto && auto.where === 'inline') { if (!e.isIntersecting && !auto.paused) { auto.offscreen = true; pauseAuto(true); } else if (e.isIntersecting && auto.offscreen) { auto.offscreen = false; pauseAuto(false); } }
-  }), { threshold: .25 }).observe(home);
+    if (auto && (auto.where === 'inline' || mode === 'inline')) { if (!e.isIntersecting && !auto.paused) { auto.offscreen = true; pauseAuto(true); } else if (e.isIntersecting && auto.offscreen) { auto.offscreen = false; pauseAuto(false); } }
+  }), { threshold: .2 }).observe(root);
+
+  // ---------- the shifter is built ahead of time, in idle moments ----------
+  let tried = false, prep = null;
+  function ensureStick() {
+    if (tried) return stick; tried = true;
+    try { stick = createStick(stickCanvas, stickBox, reduce); } catch (err) { console.warn(err); stick = null; }
+    if (stick) { ck.classList.add('has-3d'); stick.snap(gear); } else ck.style.setProperty('--q', GEARS.indexOf(gear));
+    return stick;
+  }
+  function prepare() {
+    if (prep) return prep;
+    prep = new Promise((done) => {
+      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+      idle(() => {
+        ensureStick();
+        const cap = new Promise((r) => setTimeout(r, 5000));   // never wait forever
+        Promise.race([Promise.all([stick ? stick.warm() : 0, fetchCar(car)]), cap]).then(done, done);
+      }, { timeout: 1500 });
+    });
+    return prep;
+  }
+
+  // ---------- on a computer: the shifter lives in the section ----------
+  let shown = false, seen = false;
+  function reveal() {
+    if (shown || mode !== 'inline' || !seen) return;
+    prepare().then(() => {
+      if (shown || mode !== 'inline') return; shown = true;
+      ck.classList.remove('is-loading'); ck.setAttribute('aria-busy', 'false');
+      if (stick) { stick.resize(); stick.lightsUp(() => { if (!usedStick) stick.nudge(); }); }
+    });
+  }
+  new IntersectionObserver((es) => es.forEach((e) => { seen = e.isIntersecting; if (seen) reveal(); }), { threshold: .3 }).observe(ck);
+  function resetTour() {
+    if (ended || car !== 0 || gear !== 'D') { endCard.hidden = true; ended = false; car = 0; p = 0; setCar(0); showGear('D'); reflectAuto(); if (stick) stick.snap('D'); }
+  }
+  function enterInline() {
+    if (mode === 'inline') return;
+    if (mode === 'full') closeCockpit(false);
+    stopAuto(); mode = 'inline'; open = true;
+    ck.removeAttribute('aria-modal'); ck.setAttribute('role', 'group'); ck.removeAttribute('aria-labelledby'); ck.setAttribute('aria-label', 'Gear shifter: real repairs from the shop');
+    ck.classList.add('cockpit--inline'); ck.classList.remove('is-in');
+    if (!shown) { ck.classList.add('is-loading'); ck.setAttribute('aria-busy', 'true'); }
+    root.classList.add('is-inline'); root.insertBefore(ck, home);
+    ck.hidden = false; ckView.appendChild(view); measure(); paint(); reflectAuto();
+    if (stick) stick.resize();
+    reveal();
+  }
+  function leaveInline() {
+    if (mode !== 'inline') return;
+    stopAuto(); mode = null; open = false;
+    ck.classList.remove('cockpit--inline', 'is-loading'); ck.removeAttribute('aria-busy'); ck.removeAttribute('aria-label');
+    ck.setAttribute('role', 'dialog'); ck.setAttribute('aria-modal', 'true'); ck.setAttribute('aria-labelledby', 'cockpit-mode');
+    root.classList.remove('is-inline'); ckHome.parent.insertBefore(ck, ckHome.next); ck.hidden = true;
+    resetTour(); home.appendChild(view); measure(); paint();
+  }
 
   // ---------- the cockpit (full screen) ----------
   let lastFocus = null, pushed = false;
   function openCockpit(e) {
     if (open) return;
-    fetchAll();
+    fetchAll(); mode = 'full';
     const wasInlineAuto = auto && auto.where === 'inline'; stopAuto();
     lastFocus = e && e.currentTarget || document.activeElement;
     ck.hidden = false; ck.classList.remove('is-in'); void ck.offsetWidth; ck.classList.add('is-in');
@@ -220,17 +283,17 @@ function init(root) {
     document.documentElement.classList.add('cockpit-open');
     open = true;
     try { history.pushState({ z2cockpit: 1 }, ''); pushed = true; } catch (err) { pushed = false; }
-    if (!stick) { try { stick = createStick(stickCanvas, stickBox, reduce); } catch (err) { console.warn(err); stick = null; } if (stick) ck.classList.add('has-3d'); }
+    ensureStick();
     if (stick) { stick.resize(); stick.snap(gear); stick.lightsUp(() => { if (!usedStick) stick.nudge(); }); }
     else ck.style.setProperty('--q', GEARS.indexOf(gear));
     (gearBtns.find((b) => b.dataset.gear === nextGear()) || gearBtns[0]).focus({ preventScroll: true });
     if (wasInlineAuto) startAuto('cockpit');
   }
   function closeCockpit(fromPop) {
-    if (!open) return;
-    stopAuto(); open = false;
+    if (mode !== 'full') return;
+    stopAuto(); open = false; mode = null;
     // back on the page the tour starts again from the first car, damaged
-    if (ended || car !== 0 || gear !== 'D') { endCard.hidden = true; ended = false; car = 0; p = 0; setCar(0); showGear('D'); reflectAuto(); if (stick) stick.snap('D'); }
+    resetTour();
     home.appendChild(view); measure(); paint();
     ck.hidden = true; document.documentElement.classList.remove('cockpit-open');
     if (pushed && !fromPop) { pushed = false; history.back(); } else pushed = false;
@@ -238,9 +301,9 @@ function init(root) {
   }
   root.querySelectorAll('.hood__open').forEach((b) => b.addEventListener('click', openCockpit));
   btn('.cockpit__close').addEventListener('click', () => closeCockpit(false));
-  addEventListener('popstate', () => { if (open) closeCockpit(true); });
+  addEventListener('popstate', () => { if (mode === 'full') closeCockpit(true); });
   document.addEventListener('keydown', (e) => {
-    if (!open) return;
+    if (mode !== 'full') return;
     if (e.key === 'Escape') { e.preventDefault(); closeCockpit(false); return; }
     if (e.key === 'Tab') {   // keep focus inside the cockpit
       const f = [...ck.querySelectorAll('button:not([hidden]), a[href]')].filter((el) => el.offsetParent !== null);
@@ -289,6 +352,9 @@ function init(root) {
   paint(); showGear('D');
   say(`Car 1 of ${cars.length}: ${cars[0].model}, ${cars[0].what.toLowerCase()}. Before the repair.`);
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { fetchAll(); o.disconnect(); } }), { rootMargin: '400px 0px' }).observe(root);
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { prepare(); o.disconnect(); } }), { rootMargin: '900px 0px' }).observe(root);
+  if (wide.matches) enterInline();
+  wide.addEventListener('change', (e) => (e.matches ? enterInline() : leaveInline()));
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { root.classList.add('is-live'); o.disconnect(); } }), { threshold: .5 }).observe(root.querySelector('.hood__actions'));
   if (reduce) root.querySelector('.hood__auto').hidden = true;
 }
@@ -460,6 +526,12 @@ function createStick(canvas, box, reduce) {
 
   return {
     resize,
+    // compile every shader in the background (parallel compile where the GPU supports it), then one
+    // hidden frame so the post-processing passes are ready too: the first real frame is cheap
+    warm() {
+      const c = renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera));
+      return c.then(() => { pose(); composer.render(); }).catch(() => {});
+    },
     to(g) { target = GEARS.indexOf(g); engaged = g; free = false; return new Promise((r) => { arrive = r; ask(); if (reduce) { q = target; } }); },
     snap(g) { q = target = GEARS.indexOf(g); engaged = g; v = 0; ask(); },
     drag(x) { free = true; q = Math.min(2.15, Math.max(-.15, x)); ask(); },
