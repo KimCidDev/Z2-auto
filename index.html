@@ -5,24 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto Repair, Body Work &amp; Tires in Calgary | Z2 Auto</title>
 <meta name="description" content="Calgary auto repair: mechanical, body and collision, painting, tires, detailing and windshields. Quote after we check your car. WhatsApp 825-747-5877.">
-<!-- [LAUNCH] remove noindex when the real site goes live -->
-<meta name="robots" content="noindex, nofollow">
-<!-- [LAUNCH] canonical, og:url, og:image and the JSON-LD url move to the real domain -->
-<link rel="canonical" href="https://kimciddev.github.io/Z2-auto/">
+<!-- Live on https://z2auto.ca/ since 29 Dec 2026 -->
+<link rel="canonical" href="https://z2auto.ca/">
 <meta property="og:site_name" content="Z2 Auto">
 <meta property="og:locale" content="en_CA">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kimciddev.github.io/Z2-auto/">
+<meta property="og:url" content="https://z2auto.ca/">
 <meta property="og:title" content="Z2 Auto | Auto repair and body work in Calgary">
 <meta property="og:description" content="Mechanical repair, body and collision work, painting, tires, detailing and windshields. See real repairs from the shop, before and after.">
-<meta property="og:image" content="https://kimciddev.github.io/Z2-auto/assets/img/og.jpg">
+<meta property="og:image" content="https://z2auto.ca/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Z2 Auto, Calgary: logo over a dark studio shot of a classic car.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050607">
 <!-- Structured data: only confirmed facts. Phone and hours confirmed 20 Dec 2026. [LAUNCH] url and image move to the real domain. No street address: Bakhtyar may move the shop (20 Dec 2026). -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Z2 Auto","description":"Auto repair and body shop in Calgary: mechanical repair, body and collision work, painting, tires, detailing, windshield services and used cars. Quote after the vehicle is checked.","areaServed":{"@type":"City","name":"Calgary","containedInPlace":{"@type":"AdministrativeArea","name":"Alberta"}},"telephone":"+1-825-747-5877","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://www.tiktok.com/@bestusecar"],"knowsAbout":["Mechanical repair","Body and collision repair","Painting","Tires","Detailing","Windshield services","Used cars"],"url":"https://kimciddev.github.io/Z2-auto/","image":"https://kimciddev.github.io/Z2-auto/assets/img/og.jpg","logo":"https://kimciddev.github.io/Z2-auto/assets/apple-touch-icon.png","address":{"@type":"PostalAddress","addressLocality":"Calgary","addressRegion":"AB","addressCountry":"CA"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Z2 Auto","description":"Auto repair and body shop in Calgary: mechanical repair, body and collision work, painting, tires, detailing, windshield services and used cars. Quote after the vehicle is checked.","areaServed":{"@type":"City","name":"Calgary","containedInPlace":{"@type":"AdministrativeArea","name":"Alberta"}},"telephone":"+1-825-747-5877","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://www.tiktok.com/@bestusecar"],"knowsAbout":["Mechanical repair","Body and collision repair","Painting","Tires","Detailing","Windshield services","Used cars"],"url":"https://z2auto.ca/","image":"https://z2auto.ca/assets/img/og.jpg","logo":"https://z2auto.ca/assets/apple-touch-icon.png","address":{"@type":"PostalAddress","addressLocality":"Calgary","addressRegion":"AB","addressCountry":"CA"}}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/Saira.woff" as="font" type="font/woff" crossorigin>
@@ -314,36 +312,24 @@
     <div class="wrap quote">
       <div class="quote__intro">
         <h2 id="quote-title">Start with a few details.</h2>
-        <p>Year, make, model, what you are noticing and a photo if you have one. The clearer the first message, the faster the quote.</p>
-        <p class="concept-box"><strong>Preview form.</strong> Nothing you enter here is sent or stored yet. The fastest way in today is a <a class="link" href="https://wa.me/18257475877?text=Hi%20Bakhtyar%2C%20I%20found%20Z2%20Auto%20online." rel="noopener" target="_blank" data-link="whatsapp">WhatsApp message</a>.</p>
+        <p>Year, make, model and what you are noticing. Tap the button and WhatsApp opens with your message already written. Add a photo there if you have one, then send it.</p>
+        <p>Prefer to call? <a class="link" href="tel:+18257475877">(825) 747-5877</a></p>
       </div>
       <form class="form quote__form" id="quote-form" novalidate>
         <div class="row row--2">
           <div class="field"><label for="q-name">Name</label><input id="q-name" autocomplete="name" required></div>
-          <div class="field"><label for="q-contact">Phone or email</label><input id="q-contact" autocomplete="tel" required></div>
+          <div class="field"><label for="q-service">Service</label>
+            <select id="q-service"><option>Not sure yet</option><option>Body and collision repair</option><option>Painting</option><option>Mechanical repair</option><option>Tires</option><option>Windshield services</option><option>Detailing</option><option>Used-car inquiry</option></select>
+          </div>
         </div>
         <div class="row row--3">
           <div class="field"><label for="q-year">Year</label><input id="q-year" inputmode="numeric" maxlength="4" placeholder="2016"></div>
           <div class="field"><label for="q-make">Make</label><input id="q-make" required placeholder="Honda"></div>
           <div class="field"><label for="q-model">Model</label><input id="q-model" placeholder="Civic"></div>
         </div>
-        <div class="field"><label for="q-service">Service</label>
-          <select id="q-service"><option>Not sure yet</option><option>Body and collision repair</option><option>Painting</option><option>Mechanical repair</option><option>Tires</option><option>Windshield services</option><option>Detailing</option><option>Used-car inquiry</option></select>
-        </div>
         <div class="field"><label for="q-msg">What is going on?</label><textarea id="q-msg" rows="4" placeholder="Grinding noise when braking, mostly in the morning."></textarea></div>
-        <div class="field"><label for="q-photos">Photos <span class="opt">(optional)</span></label>
-          <input id="q-photos" type="file" accept="image/*" multiple aria-describedby="q-photos-hint">
-          <span class="hint" id="q-photos-hint">Previewed on your device only. Nothing is uploaded.</span>
-          <div class="previews" id="q-previews"></div>
-        </div>
-        <div class="row row--2">
-          <fieldset class="field"><legend>Best way to reach you</legend>
-            <div class="seg"><input type="radio" name="pref" id="p-call" checked><label for="p-call">Call</label><input type="radio" name="pref" id="p-text"><label for="p-text">Text</label><input type="radio" name="pref" id="p-email"><label for="p-email">Email</label></div>
-          </fieldset>
-          <div class="field"><label for="q-window">Preferred time</label><select id="q-window"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-        </div>
-        <label class="check"><input type="checkbox" id="q-consent" required><span>I agree to be contacted about this request.</span></label>
-        <button class="btn btn--red btn--block" type="submit">Send request<span class="arrow" aria-hidden="true"></span></button>
+        <button class="btn btn--red btn--block" type="submit">Open in WhatsApp<span class="arrow" aria-hidden="true"></span></button>
+        <p class="hint">Nothing is sent from this page. You check the message in WhatsApp and send it yourself.</p>
         <p class="form__msg" id="quote-msg" role="status" aria-live="polite" tabindex="-1"></p>
       </form>
     </div>

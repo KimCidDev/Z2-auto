@@ -79,38 +79,30 @@
       d ? input.setAttribute('aria-describedby', d) : input.removeAttribute('aria-describedby');
     }
   }
+  /* quote form: writes the message and opens WhatsApp; the visitor sends it there. Nothing is sent from the page. */
   var qf = $('#quote-form'), qmsg = $('#quote-msg');
-  qf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var checks = [['#q-name', 'Add your name so Z2 knows who to reply to.'], ['#q-contact', 'Add a phone number or an email address.'], ['#q-make', 'Add the make of the car, for example Honda.']];
-    var first = null;
-    checks.forEach(function (c) { var el = $(c[0]), bad = !el.value.trim(); setErr(el, bad ? c[1] : ''); if (bad && !first) first = el; });
-    var yr = $('#q-year');
-    if (yr.value && !/^(19|20)\d{2}$/.test(yr.value.trim())) { setErr(yr, 'Use a four-digit year, for example 2016.'); first = first || yr; } else setErr(yr, '');
-    var cons = $('#q-consent');
-    if (!cons.checked) { setErr(cons, 'Tick the box so Z2 may contact you about this request.'); first = first || cons; } else setErr(cons, '');
-    if (first) { qmsg.textContent = ''; first.focus(); return; }
-    qmsg.textContent = 'This is a concept form. Online requests will be activated in the next phase.';
-    qmsg.focus(); snd.play('chime');
-  });
-  $$('input, textarea', qf).forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) setErr(el, ''); }); el.addEventListener('change', function () { if (el.getAttribute('aria-invalid')) setErr(el, ''); }); });
-
-  /* photo previews stay on the device: object URLs only, nothing uploaded */
-  var photos = $('#q-photos'), prev = $('#q-previews');
-  photos.addEventListener('change', function () {
-    $$('img', prev).forEach(function (i) { URL.revokeObjectURL(i.src); });
-    prev.innerHTML = '';
-    Array.prototype.slice.call(photos.files || [], 0, 6).forEach(function (f) {
-      if (!/^image\//.test(f.type)) return;
-      var img = document.createElement('img'); img.alt = 'Selected photo preview: ' + f.name; img.src = URL.createObjectURL(f); prev.appendChild(img);
+  if (qf) {
+    qf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var checks = [['#q-name', 'Add your name so Bakhtyar knows who is writing.'], ['#q-make', 'Add the make of the car, for example Honda.']];
+      var first = null;
+      checks.forEach(function (c) { var el = $(c[0]), bad = !el.value.trim(); setErr(el, bad ? c[1] : ''); if (bad && !first) first = el; });
+      var yr = $('#q-year');
+      if (yr.value && !/^(19|20)\d{2}$/.test(yr.value.trim())) { setErr(yr, 'Use a four-digit year, for example 2016.'); first = first || yr; } else setErr(yr, '');
+      if (first) { qmsg.textContent = ''; first.focus(); return; }
+      var v = function (sel) { return $(sel).value.trim(); };
+      var svc = $('#q-service').value;
+      var lines = ['Hi Bakhtyar, I found Z2 Auto online.', '', 'Name: ' + v('#q-name'), 'Car: ' + [v('#q-year'), v('#q-make'), v('#q-model')].filter(Boolean).join(' '), 'Service: ' + (svc === 'Not sure yet' ? 'not sure yet' : svc)];
+      if (v('#q-msg')) lines.push('What is going on: ' + v('#q-msg'));
+      var num = String(cfg.phone || '').replace(/\D/g, '') || '18257475877';
+      var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+      qmsg.textContent = 'WhatsApp is opening with your message. Add a photo there if you have one, then tap send.';
+      snd.play('chime');
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (_) {} } else { location.href = url; }
     });
-  });
-
-  var inf = $('#interest-form');
-  if (inf) inf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var m = $('.form__msg', inf); m.textContent = 'This is a concept form. Online requests will be activated in the next phase.'; m.focus(); snd.play('chime');
-  });
+    $$('input, textarea', qf).forEach(function (el) { el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) setErr(el, ''); }); });
+  }
 
   /* sound: never starts on its own */
   var sBtn = $('#sound'), sLbl = $('.sound__label', sBtn);

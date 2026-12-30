@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /brand/
+
+Sitemap: https://z2auto.ca/sitemap.xml
