@@ -108,9 +108,15 @@ A v1 (14 dez) foi descartada pelo Kim. A v2 segue o briefing completo e a emenda
    - endereço, telefone, horário.
 
 ## Onde trocar dados
-Tudo fica em **`js/config.js`**: nome, e-mail, telefone, WhatsApp, endereço, horário, Instagram, TikTok.
-- `null` = não confirmado. A página mostra "To be confirmed" e nunca inventa.
-- O nome da marca nos SVGs muda em `tools/gen_logo.py` (`NAME`).
+Desde 29 dez 2026 (revisão geral) todos os dados estão confirmados e escritos direto no HTML; o `js/config.js` saiu.
+- Telefone/WhatsApp: links `wa.me/18257475877` e `tel:+18257475877` em `index.html` e `privacy/index.html`; a mensagem do formulário usa a constante `WHATSAPP` em `js/main.js`.
+- Horário: rodapé, hero e JSON-LD em `index.html`.
+- O nome da marca nos SVGs muda em `tools/gen_logo.py` (`NAME`). O logo do site é um arquivo só, `assets/img/z2-auto-logo.svg` (cabeçalho, rodapé e página de privacidade).
+
+## O que vai para o ar
+- A Cloudflare publica a raiz do repositório, menos o que está em `.assetsignore` (tools/, README, addons só das ferramentas, rodadas antigas do logo).
+- `_headers`: fotos, vídeo, fontes e bibliotecas ficam guardados no navegador. Para trocar um desses arquivos, use um nome novo.
+- `js/studio/parts.js` só tem a roda do loader; as peças de carroceria dos laboratórios ficaram em `tools/lab-parts.js`.
 
 ## Placeholders `[TO CONFIRM]`
 - Nome oficial (Z2 vs ZZ) e o significado de "MJ"

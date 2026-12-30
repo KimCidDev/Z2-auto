@@ -1,19 +1,11 @@
-/* Z2 Auto — page behaviour. The forms are concept only: nothing is sent, stored or booked. */
+/* Z2 Auto — page behaviour: header, menu, quote form (opens WhatsApp; nothing is sent from the page), sound button, light scroll motion. */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var cfg = window.Z2_CONFIG || {};
   var snd = window.Z2Sound || { play: function () {}, isOn: function () { return false; }, set: function () { return false; } };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* config: name, city and links come from one place; unconfirmed values stay neutral */
-  $$('[data-site]').forEach(function (el) {
-    var k = el.getAttribute('data-site'), v = cfg[k];
-    if (v) { el.textContent = v; el.classList.remove('tbc'); }
-  });
-  $$('[data-link]').forEach(function (a) { var v = cfg[a.getAttribute('data-link')], h = a.getAttribute('href'); if (v && (!h || h === '#')) a.href = v; });   // keep links that already carry their own message
-  if (cfg.name) document.title = document.title.replace('Z2 Auto', cfg.name);
+  var WHATSAPP = '18257475877';   // Bakhtyar's phone and WhatsApp, confirmed 20 Dec 2026
 
   /* header */
   var top = $('.top'), dock = $('.dock'), hero = $('.hero');
@@ -47,25 +39,6 @@
     ['work', 'services', 'process', 'used-cars', 'about', 'faq', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
-  /* service details (disclosure) */
-  $$('.card__more').forEach(function (b) {
-    var panel = b.nextElementSibling, id = 'd-' + Math.random().toString(36).slice(2, 8);
-    panel.id = id; b.setAttribute('aria-controls', id);
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', String(open)); panel.hidden = !open; b.textContent = open ? 'Hide details' : 'Details';
-      snd.play('tick');
-    });
-  });
-  /* "Ask about this service" pre-fills the quote form */
-  $$('[data-ask]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var sel = $('#q-service'), want = a.getAttribute('data-ask');
-      $$('option', sel).forEach(function (o) { if (o.textContent === want) sel.value = o.value; });
-      setTimeout(function () { $('#q-name').focus({ preventScroll: true }); }, reduce ? 0 : 700);
-    });
-  });
-
   /* forms */
   function setErr(input, msg) {
     var id = input.id + '-err', old = document.getElementById(id); if (old) old.remove();
@@ -94,8 +67,7 @@
       var svc = $('#q-service').value;
       var lines = ['Hi Bakhtyar, I found Z2 Auto online.', '', 'Name: ' + v('#q-name'), 'Car: ' + [v('#q-year'), v('#q-make'), v('#q-model')].filter(Boolean).join(' '), 'Service: ' + (svc === 'Not sure yet' ? 'not sure yet' : svc)];
       if (v('#q-msg')) lines.push('What is going on: ' + v('#q-msg'));
-      var num = String(cfg.phone || '').replace(/\D/g, '') || '18257475877';
-      var url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n'));
+      var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
       qmsg.textContent = 'WhatsApp is opening with your message. Add a photo there if you have one, then tap send.';
       snd.play('chime');
       var w = window.open(url, '_blank');

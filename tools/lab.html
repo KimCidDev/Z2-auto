@@ -7,7 +7,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { createStage } from '../js/studio/stage.js';
-import * as P from '../js/studio/parts.js';
+import * as P from './lab-parts.js';
 const st = createStage(document.getElementById('c'));
 const m = P.makeMaterials();
 const wheel = P.buildWheel(m); wheel.position.set(0, .335, 0); st.scene.add(wheel);

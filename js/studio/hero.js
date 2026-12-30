@@ -31,7 +31,6 @@ function pickSource() {
 function playFilm() {
   if (!video || reduce.matches) return;
   filmAllowed = true;
-  root.classList.add('film-on');
   if (filmVisible && !document.hidden) video.play().catch(() => { /* autoplay refused: the poster stays */ });
 }
 if (video) {
@@ -60,8 +59,9 @@ function hasWebGL() {
 }
 const seen = (() => { try { return sessionStorage.getItem('z2-intro') === '1'; } catch (e) { return false; } })();
 
-if (reduce.matches || seen || !loader || !canvas || !gsap || !hasWebGL()) {
-  if (!hasWebGL()) root.classList.add('no-webgl');
+const webgl = hasWebGL();
+if (reduce.matches || seen || !loader || !canvas || !gsap || !webgl) {
+  if (!webgl) root.classList.add('no-webgl');
   if (bar) bar.style.width = '100%';
   finishLoading();
 } else {
@@ -69,7 +69,6 @@ if (reduce.matches || seen || !loader || !canvas || !gsap || !hasWebGL()) {
 }
 
 function runLoader() {
-  root.classList.add('has-webgl');
   const small = matchMedia('(max-width: 900px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
   const st = createStage(canvas, { quality: small ? 'low' : 'high' });
   const { scene, camera, renderer, composer, spinBlur } = st;

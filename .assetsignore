@@ -1,0 +1,13 @@
+# Z2 Auto: files kept in the repository but not published on z2auto.ca (Cloudflare reads this list).
+.git
+.gitignore
+.nojekyll
+.assetsignore
+README.md
+# dev tools: labs, Blender scripts, launch script, their fonts and models
+tools/
+# three.js addons used only by the tools
+js/vendor/addons/loaders/
+js/vendor/addons/utils/
+# rejected logo rounds (the brand guide links only to the approved files)
+brand/archive/
