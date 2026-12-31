@@ -143,7 +143,7 @@ function init(root) {
       if (user) say(`${cars[car].model}: before the repair.`);
     } else {
       clunk(true, user);
-      if (car === cars.length - 1) { await showEnd(); busy = false; return; }
+      if (car === cars.length - 1) { showEnd(); busy = false; return; }
       await slideTo(car + 1);
       showGear('D'); await lever('D');
       if (user) say(`Car ${car + 1} of ${cars.length}: ${cars[car].model}, ${cars[car].what.toLowerCase()}. Before the repair.`);
@@ -158,7 +158,7 @@ function init(root) {
     if (intoGear && gear === 'R' && !reduce) { frame.classList.remove('is-flash'); void frame.offsetWidth; frame.classList.add('is-flash'); }
     if (stick && open) stick.pulse();
   }
-  async function showEnd() {
+  function showEnd() {
     ended = true; stopAuto(); endCard.hidden = false; ckHint.textContent = 'That’s all seven. Start over, or park it at Z2.';
     say('That is the work. Your car next? Message Bakhtyar on WhatsApp, or start over.');
     const a = endCard.querySelector('a'); if (a) a.focus({ preventScroll: true });
@@ -220,7 +220,7 @@ function init(root) {
   function ensureStick() {
     if (tried) return stick; tried = true;
     try { stick = createStick(stickCanvas, stickBox, reduce); } catch (err) { console.warn(err); stick = null; }
-    if (stick) { ck.classList.add('has-3d'); stick.snap(gear); } else ck.style.setProperty('--q', GEARS.indexOf(gear));
+    if (stick) { ck.classList.add('has-3d'); stick.snap(gear); }
     return stick;
   }
   function prepare() {
@@ -285,7 +285,6 @@ function init(root) {
     try { history.pushState({ z2cockpit: 1 }, ''); pushed = true; } catch (err) { pushed = false; }
     ensureStick();
     if (stick) { stick.resize(); stick.snap(gear); stick.lightsUp(() => { if (!usedStick) stick.nudge(); }); }
-    else ck.style.setProperty('--q', GEARS.indexOf(gear));
     (gearBtns.find((b) => b.dataset.gear === nextGear()) || gearBtns[0]).focus({ preventScroll: true });
     if (wasInlineAuto) startAuto('cockpit');
   }
@@ -374,6 +373,7 @@ function createStick(canvas, box, reduce) {
   lights.rim.intensity = 7; lights.rim.position.set(-1.2, .5, -.9); lights.rim.lookAt(0, .15, 0);
   lights.kick.intensity = 2.4; lights.kick.position.set(1.2, .3, .6); lights.kick.lookAt(0, .12, 0);
   st.bloom.strength = .75; st.bloom.threshold = .74; st.bloom.radius = .45;
+  camera.fov = 30;
 
   const M = {
     console: new THREE.MeshPhysicalMaterial({ color: 0x0b0d0e, roughness: .58, metalness: .05, clearcoat: .25, clearcoatRoughness: .5, sheen: .4, sheenColor: new THREE.Color(0x2a2d30) }),
@@ -406,14 +406,14 @@ function createStick(canvas, box, reduce) {
   // the gate printed on the console: a groove and the three letters, each lit when engaged
   const MAX = .36, LIFT = .085, KNOB_Y = .232 + LIFT;
   const xs = GEARS.map((_, i) => Math.sin(-(i - 1) * -MAX) * KNOB_Y);   // where the knob sits above each letter
-  const groove = (() => {
+  (() => {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 64; const g = c.getContext('2d');
     const grd = g.createLinearGradient(0, 0, 1024, 0);
     grd.addColorStop(0, 'rgba(193,18,31,0)'); grd.addColorStop(.12, 'rgba(193,18,31,.7)'); grd.addColorStop(.5, 'rgba(244,246,245,.25)'); grd.addColorStop(.88, 'rgba(244,246,245,.35)'); grd.addColorStop(1, 'rgba(244,246,245,0)');
     g.fillStyle = grd; g.fillRect(0, 26, 1024, 10);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(xs[2] - xs[0] + .06, .008), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-    m.rotation.x = -Math.PI / 2; m.position.set(0, .0013, .082); scene.add(m); return m;
+    m.rotation.x = -Math.PI / 2; m.position.set(0, .0013, .082); scene.add(m);
   })();
   const letterMats = GEARS.map((L) => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -514,7 +514,6 @@ function createStick(canvas, box, reduce) {
     const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
     st.resize(w, h);
     const aspect = w / h, wide = aspect > 1.15;
-    camera.fov = 30;
     // keep the knob inside the frame at full throw and the D R N letters on the console in view
     const dist = wide ? Math.max(.86, 1.05 / Math.min(1.8, aspect)) : Math.max(1.0, .74 / Math.min(1, aspect));
     camera.position.set(0, dist * .52, dist); camera.lookAt(0, .135, 0);

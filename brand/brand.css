@@ -111,7 +111,6 @@ p { margin: 0; }
 .card { width: min(100%, 340px); aspect-ratio: 3.5 / 2; box-shadow: 0 20px 40px rgba(0,0,0,.45); position: relative; overflow: hidden; }
 .card--front { background: var(--asphalt); display: grid; place-items: center; }
 .card--front svg { width: 58%; }
-.card__line { position: absolute; left: 0; right: 0; bottom: 18%; height: 2px; background: var(--red); transform: skewY(-3deg); box-shadow: 0 0 12px rgba(179,18,31,.8); }
 .card--back { background: var(--ice); color: var(--asphalt); padding: 1.4rem 1.5rem; display: grid; align-content: start; gap: .1rem; }
 .card__name { font: 800 1.6rem/1 var(--f-display); }
 .card__role { font-size: .9rem; color: #3a424d; }

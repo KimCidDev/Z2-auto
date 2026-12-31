@@ -18,6 +18,7 @@
   --cut: 10px;
 }
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + 8px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg-950); color: var(--text); font: 400 1.0625rem/1.6 var(--f); font-stretch: 100%; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, svg, canvas { display: block; max-width: 100%; }
@@ -329,7 +330,6 @@ a.tile:hover, a.tile:focus-visible { border-color: var(--green-bright); transfor
 .hood__home .shift__view { width: min(100%, max(480px, calc((100svh - 430px) * 1.5))); }
 .shift__view { margin: 0; min-width: 0; }
 .hood__actions, .hood__autobar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; width: 100%; justify-content: center; }
-.hood__autobar[hidden], .hood__actions[hidden] { display: none; }
 .hood__open .ico-gear { width: 1.25em; height: 1.25em; margin-right: .55rem; flex: none; }
 .hood__actions .hood__open { position: relative; min-height: 56px; padding-inline: 1.6rem; font-size: 1.08rem; }
 .hood__actions .hood__open::after { content: ""; position: absolute; inset: -6px; border: 2px solid rgba(193, 18, 31, .55); opacity: 0; pointer-events: none; }
@@ -344,15 +344,13 @@ a.tile:hover, a.tile:focus-visible { border-color: var(--green-bright); transfor
 .shift__ghost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* end card */
 .shift__end { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 1.5rem; text-align: center; background: rgba(5, 6, 7, .82); backdrop-filter: blur(6px); }
-.shift__end[hidden] { display: none; }
 .shift__end-title { margin: 0; font: italic 800 clamp(1.7rem, 4vw, 2.8rem)/1.02 var(--f); font-stretch: 80%; }
 .shift__end-ctas { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
 
-/* ---------- the cockpit: full screen, one screen, no scrolling ---------- */
+/* ---------- the cockpit: full screen on phones and tablets, one screen, no scrolling (on a computer it sits in the section, below) ---------- */
 html.cockpit-open { overflow: hidden; }
 html.cockpit-open .dock { transform: translateY(110%); }
 .cockpit { position: fixed; inset: 0; z-index: 150; display: grid; grid-template-rows: auto minmax(0, 1fr); background: radial-gradient(70% 60% at 70% 100%, rgba(193, 18, 31, .14), transparent 70%), radial-gradient(40% 40% at 95% 90%, rgba(11, 122, 75, .08), transparent 70%), #050607; color: var(--text); overscroll-behavior: contain; }
-.cockpit[hidden] { display: none; }
 .cockpit.is-in { animation: cockpitIn .45s var(--ease) both; }
 @keyframes cockpitIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 .cockpit__bar { display: flex; align-items: center; gap: 1rem; padding: max(.6rem, env(safe-area-inset-top)) clamp(.75rem, 3vw, 2rem) .6rem; border-bottom: 1px solid var(--line); }
@@ -362,11 +360,10 @@ html.cockpit-open .dock { transform: translateY(110%); }
 .cockpit__close span::before, .cockpit__close span::after { content: ""; position: absolute; left: 13px; right: 13px; top: 22px; height: 2px; background: currentColor; transform: rotate(45deg); }
 .cockpit__close span::after { transform: rotate(-45deg); }
 .cockpit__close:hover { border-color: var(--red); }
-.cockpit__stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 28vw, 400px); gap: clamp(1rem, 2.5vw, 2rem); padding: clamp(.75rem, 2.5vw, 2rem); align-items: center; }
+.cockpit__stage { min-height: 0; display: grid; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: .7rem; padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom)); }
 .cockpit__view { min-width: 0; display: flex; justify-content: center; }
-.cockpit__view .shift__view { width: min(100%, calc((100svh - 150px) * 1.5)); }
-.cockpit__panel { min-height: 0; display: grid; grid-template-rows: auto auto auto auto; gap: .8rem; align-self: center; }
-.cockpit__panel .stick { aspect-ratio: 6 / 5; }
+.cockpit__view .shift__view { width: 100%; }
+.cockpit__panel { min-height: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: .55rem; }
 .stick { position: relative; min-height: 0; border: 1px solid var(--line); background: radial-gradient(90% 70% at 50% 100%, rgba(193, 18, 31, .12), transparent 70%), #050607; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .stick__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stick__fallback { position: absolute; left: 12%; right: 12%; top: 50%; height: 12px; margin-top: -6px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); display: none; }
@@ -384,21 +381,15 @@ html.cockpit-open .dock { transform: translateY(110%); }
 .gearbar__g[data-gear="N"].is-on b { color: var(--text); text-shadow: 0 0 14px rgba(244, 246, 245, .55); }
 .cockpit__hint { margin: 0; text-align: center; color: var(--muted); font-size: .92rem; }
 .cockpit__controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
-.cockpit__controls [hidden] { display: none; }
 .cockpit.is-auto .cockpit__mode i { background: #f4f6f5; box-shadow: 0 0 10px rgba(244, 246, 245, .6); }
 .cockpit.is-auto .stick { cursor: default; }
 @media (max-width: 900px) {
   .hood__lead { flex: 1 1 100%; }
-  .hood__actions .hood__open { flex: 1 1 100%; }
-  .hood__actions .hood__auto { flex: 1 1 100%; }
+  .hood__actions .btn { flex: 1 1 100%; }
   .hood__autobar .hood__mode { flex: 1 1 100%; margin: 0; justify-content: center; }
   .cockpit__bar { gap: .7rem; }
   .cockpit__mode { font-size: .85rem; }
   .cockpit__car { font-size: .85rem; }
-  .cockpit__stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: .7rem; padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom)); }
-  .cockpit__view .shift__view { width: 100%; }
-  .cockpit__panel { height: 100%; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: .55rem; }
-  .cockpit__panel .stick { aspect-ratio: auto; }
   .gearbar__g { min-height: 56px; }
   .gearbar__g b { font-size: 1.5rem; }
 }
@@ -410,11 +401,9 @@ html.cockpit-open .dock { transform: translateY(110%); }
   .cockpit--inline .cockpit__bar { padding: 0 0 .75rem; border-bottom: 0; }
   .cockpit--inline .cockpit__close { display: none; }
   /* the block is as wide as the screen height allows (photo 3:2 + shifter column), so photo and shifter always fit on one screen, the same height */
-  .cockpit--inline .cockpit__stage { padding: 0; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: stretch; }
+  .cockpit--inline .cockpit__stage { padding: 0; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); grid-template-rows: auto; }
   .cockpit--inline .cockpit__view { position: relative; display: block; }
-  .cockpit--inline .cockpit__view .shift__view { width: 100%; }
-  .cockpit--inline .cockpit__panel { align-self: stretch; grid-template-rows: minmax(200px, 1fr) auto auto auto; gap: .7rem; }
-  .cockpit--inline .cockpit__panel .stick { aspect-ratio: auto; }
+  .cockpit--inline .cockpit__panel { height: auto; grid-template-rows: minmax(200px, 1fr) auto auto auto; gap: .7rem; }
   /* small loader while the shifter and the first car get ready; then the photo fades in and the shifter lights up */
   .cockpit--inline .ck-load { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: .8rem; pointer-events: none; opacity: 0; transition: opacity .3s; }
   .cockpit--inline.is-loading .ck-load { opacity: 1; }
